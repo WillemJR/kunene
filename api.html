@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API Reference &#8212; kunene 1.3.0 documentation</title>
+    <title>API Reference &#8212; kunene 1.6.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
     
-    <script src="_static/documentation_options.js?v=1f29e9d3"></script>
+    <script src="_static/documentation_options.js?v=72d88caf"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     
@@ -29,7 +29,7 @@
         <li class="right" >
           <a href="remote.html" title="Remote Execution"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
       </ul>
     </div>  
@@ -102,15 +102,42 @@ that kills notebooks and long-running processes (e.g. the gRPC server in
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="kunene.errors.SolverTerminationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.errors.</span></span><span class="sig-name descname"><span class="pre">SolverTerminationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">termination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">returncode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.errors.SolverTerminationError" title="Link to this definition">¶</a></dt>
+<dd><p>A solver run did not end normally: its log reports an error, or no
+success, or the solver exited non-zero.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.errors.SolverTerminationError.termination">
+<span class="sig-name descname"><span class="pre">termination</span></span><a class="headerlink" href="#kunene.errors.SolverTerminationError.termination" title="Link to this definition">¶</a></dt>
+<dd><p>the <code class="docutils literal notranslate"><span class="pre">Termination</span></code> read from the log
+(<code class="docutils literal notranslate"><span class="pre">kunene.util.solver_termination</span></code>), or None when only the exit
+code was checked.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.errors.SolverTerminationError.returncode">
+<span class="sig-name descname"><span class="pre">returncode</span></span><a class="headerlink" href="#kunene.errors.SolverTerminationError.returncode" title="Link to this definition">¶</a></dt>
+<dd><p>the solver’s exit code, or None.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="kunene.errors.SpawnError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.errors.</span></span><span class="sig-name descname"><span class="pre">SpawnError</span></span><a class="headerlink" href="#kunene.errors.SpawnError" title="Link to this definition">¶</a></dt>
 <dd><p>A child process could not be started under the <code class="docutils literal notranslate"><span class="pre">spawn</span></code> start method,
 because something it needs is defined in the calling script.</p>
 </dd></dl>
 
+<dl class="py exception">
+<dt class="sig sig-object py" id="kunene.errors.SpecError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.errors.</span></span><span class="sig-name descname"><span class="pre">SpecError</span></span><a class="headerlink" href="#kunene.errors.SpecError" title="Link to this definition">¶</a></dt>
+<dd><p>A workflow could not be written to, or rebuilt from, a spec file.</p>
+</dd></dl>
+
 <dl class="py class" id="module-kunene.actions">
 <dt class="sig sig-object py" id="kunene.actions.MathEvaluation">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">MathEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;EvalType.NOT_SPECIFIED:</span> <span class="pre">1&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.MathEvaluation" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">MathEvaluation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.MathEvaluation" title="Link to this definition">¶</a></dt>
 <dd><p>Mathematical operation on results.</p>
 <p>The expression is evaluated against a flattened view of <code class="docutils literal notranslate"><span class="pre">val_dict</span></code>:
 outputs of actions nested inside a <code class="docutils literal notranslate"><span class="pre">WorkArea</span></code> or sub-graph can be
@@ -119,7 +146,9 @@ referenced directly by their action name.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>cmd</strong> (<em>str</em>)</p></li>
+<li><p><strong>expression</strong> (<em>str</em>) – Python expression evaluated against the action
+names in <code class="docutils literal notranslate"><span class="pre">val_dict</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">'abs(</span> <span class="pre">rad_n5</span> <span class="pre">-</span> <span class="pre">dyna_n5</span> <span class="pre">)'</span></code>.</p></li>
+<li><p><strong>cmd</strong> (<em>str</em>) – deprecated alias of expression.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -155,14 +184,13 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="kunene.actions.WorkAction">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">WorkAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;EvalType.NOT_SPECIFIED:</span> <span class="pre">1&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.WorkAction" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">WorkAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;EvalType.NOT_SPECIFIED:</span> <span class="pre">1&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.WorkAction" title="Link to this definition">¶</a></dt>
 <dd><p>Base class for the nodes in the graph.
 Each action encapsulate an operations on the data stream.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>cmd</strong> (<em>str</em>)</p></li>
 <li><p><strong>copy_paths</strong> (<em>list</em>) – List of file and directories to be copied to work area.</p></li>
 <li><p><strong>lower_bound</strong> (<em>float</em>) – Lower bound on output value during design</p></li>
 <li><p><strong>upper_bound</strong> (<em>float</em>) – Lower bound on output value during design</p></li>
@@ -185,14 +213,14 @@ solver action keeps the first plot when the state files go.</p></li>
 <dd><p>A decorator for the __init__() method allowing you to
 use variables as arguments constructing this class.</p>
 <p>The  arguments to a class can be declared to be variables,
-e.g. Action( name=, cmd=, arg1=FloatVariable( ‘E’, 123.4 ) )
+e.g. Action( name=, arg1=FloatVariable( ‘E’, 123.4 ) )
 to be used as action.solve( {‘E’:3.} )
 This requires that the subclass must used the decorators
 allow_variables_as_arguments and
 assign_variables_values_to_members as:</p>
 <p>&#64;WorkAction.allow_variables_as_arguments</p>
 <dl class="simple">
-<dt>def __init__( self, name, cmd=None, v=None ):</dt><dd><p>…</p>
+<dt>def __init__( self, name, v=None ):</dt><dd><p>…</p>
 </dd>
 </dl>
 <p>&#64;WorkAction.assign_variables_values_to_members</p>
@@ -256,6 +284,20 @@ removes again once the run has finished are marked as such.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.actions.WorkAction.from_spec">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.WorkAction.from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Rebuild an action from the dict <a class="reference internal" href="#kunene.actions.WorkAction.to_spec" title="kunene.actions.WorkAction.to_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_spec()</span></code></a> produced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – one action’s spec.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>WorkAction</p>
 </dd>
 </dl>
 </dd></dl>
@@ -346,6 +388,58 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.actions.WorkAction.spec_state">
+<span class="sig-name descname"><span class="pre">spec_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.WorkAction.spec_state" title="Link to this definition">¶</a></dt>
+<dd><p>The values of the <code class="docutils literal notranslate"><span class="pre">_spec_state</span></code> attributes as they stand now.</p>
+<p>These are saved apart from the constructor arguments and assigned
+back with <code class="docutils literal notranslate"><span class="pre">setattr</span></code> once the action has been rebuilt, because the
+settings they hold outlive the constructor call: every action has
+<code class="docutils literal notranslate"><span class="pre">lower_bound</span></code>/<code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> through <code class="docutils literal notranslate"><span class="pre">WorkAction.__init__</span></code>, but
+hardly any subclass forwards them through its own signature, so
+there is no keyword to replay them through. A GUI that lets someone
+bound the output of a <code class="docutils literal notranslate"><span class="pre">RadiossAnalysis</span></code> writes a constraint that
+would otherwise disappear on save.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> means unset and is left out of the file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>attribute name -&gt; value, for the ones that say something.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.actions.WorkAction.to_spec">
+<span class="sig-name descname"><span class="pre">to_spec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.WorkAction.to_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Describe this action as plain data, for <code class="xref py py-func docutils literal notranslate"><span class="pre">kunene.save_workflow()</span></code>.</p>
+<p>The generic implementation replays the constructor: it records the
+arguments the action was built with (captured by
+<code class="docutils literal notranslate"><span class="pre">_capture_init_args</span></code>). A container whose children do not arrive
+through <code class="docutils literal notranslate"><span class="pre">__init__</span></code> – a <code class="docutils literal notranslate"><span class="pre">DirectedGraph</span></code>, a <code class="docutils literal notranslate"><span class="pre">WorkArea</span></code>, a
+<code class="docutils literal notranslate"><span class="pre">SimulationIterator</span></code> – overrides this and <code class="docutils literal notranslate"><span class="pre">from_spec</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{'type':</span> <span class="pre">...,</span> <span class="pre">'name':</span> <span class="pre">...,</span> <span class="pre">'args':</span> <span class="pre">{...}}</span></code></p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – an argument cannot be written to a spec.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.actions.rename_deprecated_kwarg">
+<span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">rename_deprecated_kwarg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">who</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.rename_deprecated_kwarg" title="Link to this definition">¶</a></dt>
+<dd><p>Move <code class="docutils literal notranslate"><span class="pre">kwargs[old]</span></code> to <code class="docutils literal notranslate"><span class="pre">kwargs[new]</span></code> with a DeprecationWarning, for an
+argument that has been renamed. Raises ParameterError when both are given.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -372,7 +466,7 @@ node tuples.</p>
 <span class="sig-prename descclassname"><span class="pre">kunene.actions.</span></span><span class="sig-name descname"><span class="pre">validate_action_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.actions.validate_action_name" title="Link to this definition">¶</a></dt>
 <dd><p>Ensure an action name can be used safely as a variable in expressions.</p>
 <p>Action names become keys in the <code class="docutils literal notranslate"><span class="pre">val_dict</span></code> that is passed to
-<code class="docutils literal notranslate"><span class="pre">MathEvaluation</span></code>, whose <code class="docutils literal notranslate"><span class="pre">solve()</span></code> runs <code class="docutils literal notranslate"><span class="pre">eval(cmd,</span> <span class="pre">None,</span> <span class="pre">val_dict)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">MathEvaluation</span></code>, whose <code class="docutils literal notranslate"><span class="pre">solve()</span></code> runs <code class="docutils literal notranslate"><span class="pre">eval(expression,</span> <span class="pre">None,</span> <span class="pre">val_dict)</span></code>.
 For a name to be referenceable there it must be a valid Python identifier
 (letters, digits and underscores, not starting with a digit) and must not
 be a Python keyword. A name such as <code class="docutils literal notranslate"><span class="pre">'m__case_1__TE</span> <span class="pre">all'</span></code> (embedded
@@ -521,6 +615,20 @@ the current one, by wrapping it in a <code class="docutils literal notranslate">
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kunene.graph_actions.DirectedGraph.from_spec">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.DirectedGraph.from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Rebuild an action from the dict <a class="reference internal" href="#kunene.graph_actions.DirectedGraph.to_spec" title="kunene.graph_actions.DirectedGraph.to_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_spec()</span></code></a> produced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – one action’s spec.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>WorkAction</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kunene.graph_actions.DirectedGraph.outputs">
 <span class="sig-name descname"><span class="pre">outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.DirectedGraph.outputs" title="Link to this definition">¶</a></dt>
 <dd><p>Collects outputs of all child actions.</p>
@@ -573,6 +681,14 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kunene.graph_actions.DirectedGraph.to_spec">
+<span class="sig-name descname"><span class="pre">to_spec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.DirectedGraph.to_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Describe the graph and everything in it. The children are listed
+with the parents each waits for, since they are added through
+<code class="docutils literal notranslate"><span class="pre">add_action</span></code>/<code class="docutils literal notranslate"><span class="pre">add_edge</span></code> rather than through <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kunene.graph_actions.DirectedGraph.update">
 <span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.DirectedGraph.update" title="Link to this definition">¶</a></dt>
 <dd><p>From observer pattern. Called by actions that have finished
@@ -620,6 +736,20 @@ from the iterator unless set here.</p></li>
 </dd>
 </dl>
 <dl class="py method">
+<dt class="sig sig-object py" id="kunene.graph_actions.WorkArea.from_spec">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.WorkArea.from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Rebuild an action from the dict <a class="reference internal" href="#kunene.graph_actions.WorkArea.to_spec" title="kunene.graph_actions.WorkArea.to_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_spec()</span></code></a> produced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – one action’s spec.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>WorkAction</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kunene.graph_actions.WorkArea.outputs">
 <span class="sig-name descname"><span class="pre">outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.WorkArea.outputs" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the output type and description of this action.</p>
@@ -663,6 +793,28 @@ all the children.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.graph_actions.WorkArea.to_spec">
+<span class="sig-name descname"><span class="pre">to_spec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.WorkArea.to_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Describe this action as plain data, for <code class="xref py py-func docutils literal notranslate"><span class="pre">kunene.save_workflow()</span></code>.</p>
+<p>The generic implementation replays the constructor: it records the
+arguments the action was built with (captured by
+<code class="docutils literal notranslate"><span class="pre">_capture_init_args</span></code>). A container whose children do not arrive
+through <code class="docutils literal notranslate"><span class="pre">__init__</span></code> – a <code class="docutils literal notranslate"><span class="pre">DirectedGraph</span></code>, a <code class="docutils literal notranslate"><span class="pre">WorkArea</span></code>, a
+<code class="docutils literal notranslate"><span class="pre">SimulationIterator</span></code> – overrides this and <code class="docutils literal notranslate"><span class="pre">from_spec</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{'type':</span> <span class="pre">...,</span> <span class="pre">'name':</span> <span class="pre">...,</span> <span class="pre">'args':</span> <span class="pre">{...}}</span></code></p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – an argument cannot be written to a spec.</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -697,6 +849,14 @@ Used when everything is sequential.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.graph_actions.WorkFlow.from_spec">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.graph_actions.WorkFlow.from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>A workflow is a chain: <code class="docutils literal notranslate"><span class="pre">add_action</span></code> makes the edges itself, so
+the recorded parents are not replayed. <code class="docutils literal notranslate"><span class="pre">child_actions</span></code> keeps its
+insertion order, which is the order of the chain.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class" id="module-kunene.dyna_actions">
@@ -709,7 +869,9 @@ provided values.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>cmd</strong> (<em>str</em>) – path to ls-dyna executable or command</p></li>
+<li><p><strong>cmd</strong> (<em>str</em><em> or </em><em>list</em>) – path to ls-dyna executable or command, possibly
+with arguments: ‘ls-dyna ncpu=4’ or [‘ls-dyna’, ‘ncpu=4’].
+See <code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.util.command</span></code>.</p></li>
 <li><p><strong>input_path</strong> (<em>str</em>) – parameterized keyword file</p></li>
 <li><p><strong>keep</strong> (<em>list</em>) – glob patterns of this run’s files that a work
 area’s cleanup must never delete, e.g. <code class="docutils literal notranslate"><span class="pre">keep=['d3plot']</span></code>
@@ -755,7 +917,7 @@ The subsequent d3plot read operations must be added using methods on this method
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>state</strong> (<em>int</em>) – -1 is last</p></li>
-<li><p><strong>component</strong> (<em>str</em>)</p></li>
+<li><p><strong>quantity</strong> (<em>str</em>) – e.g. ‘node_displacement’</p></li>
 <li><p><strong>required_part_id</strong> (<em>int</em>) – optional</p></li>
 </ul>
 </dd>
@@ -772,11 +934,14 @@ The subsequent d3plot read operations must be added using methods on this method
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>nid</strong> (<em>int</em>)</p></li>
-<li><p><strong>component</strong> (<em>str</em>)</p></li>
+<li><p><strong>quantity</strong> (<em>str</em>) – e.g. ‘node_displacement’; must vary over the states</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>history at node</p>
+<dd class="field-even"><p>times (n_states,), values (n_states, …), the history at the node</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(times, values)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -789,7 +954,7 @@ The subsequent d3plot read operations must be added using methods on this method
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>nid</strong> (<em>int</em>)</p></li>
 <li><p><strong>state</strong> (<em>int</em>)</p></li>
-<li><p><strong>component</strong> (<em>str</em>)</p></li>
+<li><p><strong>quantity</strong> (<em>str</em>) – e.g. ‘node_displacement’</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -823,7 +988,7 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 
 <dl class="py class" id="module-kunene.jinja_actions">
 <dt class="sig sig-object py" id="kunene.jinja_actions.JinjaReplace">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.jinja_actions.</span></span><span class="sig-name descname"><span class="pre">JinjaReplace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.jinja_actions.JinjaReplace" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.jinja_actions.</span></span><span class="sig-name descname"><span class="pre">JinjaReplace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'radioss_kunene_file.k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%10.3g'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.jinja_actions.JinjaReplace" title="Link to this definition">¶</a></dt>
 <dd><p>Action that uses Jinja2 to replace parameters in a file with values.</p>
 <p>The parameters in the file are indicated using double curly braces, e.g., ‘{{VAR1}}’.
 This action reads a template file, substitutes the parameters with provided values,
@@ -885,6 +1050,288 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 <span class="sig-prename descclassname"><span class="pre">kunene.jinja_actions.</span></span><span class="sig-name descname"><span class="pre">logger</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;Logger</span> <span class="pre">kunene.jinja_actions</span> <span class="pre">(WARNING)&gt;</span></span><a class="headerlink" href="#kunene.jinja_actions.logger" title="Link to this definition">¶</a></dt>
 <dd><p>The file is for cases where variables / parameters are defined inside the input decks
 using the jinja format ‘{{VAR1}}}’.</p>
+</dd></dl>
+
+<dl class="py class" id="module-kunene.openfoam_actions">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAMAnalysis">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.openfoam_actions.</span></span><span class="sig-name descname"><span class="pre">OpenFOAMAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_flag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'laplacianFoam'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAMAnalysis" title="Link to this definition">¶</a></dt>
+<dd><p>Action that runs an OpenFOAM job in the current working directory.</p>
+<p>Parameter values are written to system/parameters and the OpenFOAM
+commands are executed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the action.</p></li>
+<li><p><strong>job_flag</strong> (<em>JobType</em><em>, </em><em>optional</em>) – Combination of flags for mesh, solve,
+post-pro, vtk.  Defaults to all flags.</p></li>
+<li><p><strong>solve_cmd</strong> (<em>str</em><em>, </em><em>optional</em>) – The OpenFOAM solver command. Defaults to
+‘laplacianFoam’.</p></li>
+<li><p><strong>mesh_cmd</strong> (<em>str</em><em>, </em><em>optional</em>) – The mesh generation command. Defaults to
+‘blockMesh’.</p></li>
+<li><p><strong>keep</strong> (<em>list</em><em>, </em><em>optional</em>) – glob patterns of this run’s files that a
+work area’s cleanup must never delete. See
+<a class="reference internal" href="#kunene.args.Cleanup" title="kunene.args.Cleanup"><code class="xref py py-class docutils literal notranslate"><span class="pre">kunene.args.Cleanup</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAMAnalysis.parameters">
+<span class="sig-name descname"><span class="pre">parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAMAnalysis.parameters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the variables defined in system/parameters file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of type Variable.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAMAnalysis.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val_dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAMAnalysis.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve/compute for action or graph.
+An action will return any computed results.</p>
+<p>A graph will append any computed results to
+val_dict and return that.
+So A.solve( {‘v1’:1.2} ) may return {‘v1’:1.2, ‘A’:3.4},
+where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>val_dict</strong> (<em>dict</em>) – variable values and input of any type.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict with all results and inputs</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_Field">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.openfoam_actions.</span></span><span class="sig-name descname"><span class="pre">OpenFOAM_Field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Location.UNKNOWN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_Field" title="Link to this definition">¶</a></dt>
+<dd><p>Action that extracts a field from an OpenFOAM case at a given time step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the action.</p></li>
+<li><p><strong>quantity</strong> (<em>str</em>) – Name of the OpenFOAM field to extract (e.g. ‘U’, ‘p’).</p></li>
+<li><p><strong>time</strong> (<em>float</em><em> or </em><a class="reference internal" href="#kunene.variables.Variable" title="kunene.variables.Variable"><em>Variable</em></a>) – Time step directory to read the field from;
+-1 is the last time.</p></li>
+<li><p><strong>location</strong> (<em>Location</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">Location.CELL</span></code> (or <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code>, the
+default) for the cell values in OpenFOAM cell order,
+<code class="docutils literal notranslate"><span class="pre">Location.NODAL</span></code> for values at the mesh points.</p></li>
+<li><p><strong>field_variable</strong> (<em>str</em>) – deprecated alias of quantity.</p></li>
+</ul>
+</dd>
+</dl>
+<p>With pyvista installed (<code class="docutils literal notranslate"><span class="pre">kunene[vtk]</span></code>) the case is read by VTK’s
+OpenFOAM reader (<a class="reference internal" href="#module-kunene.util.openfoam_vtk" title="kunene.util.openfoam_vtk"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.util.openfoam_vtk</span></code></a>): any field, binary
+or compressed files, and nodal values interpolated by VTK. Without it the
+built-in ASCII parser is used, which knows only T, U and p.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_Field.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val_dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_Field.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve/compute for action or graph.
+An action will return any computed results.</p>
+<p>A graph will append any computed results to
+val_dict and return that.
+So A.solve( {‘v1’:1.2} ) may return {‘v1’:1.2, ‘A’:3.4},
+where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>val_dict</strong> (<em>dict</em>) – variable values and input of any type.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict with all results and inputs</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_History">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.openfoam_actions.</span></span><span class="sig-name descname"><span class="pre">OpenFOAM_History</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_History" title="Link to this definition">¶</a></dt>
+<dd><p>Action that extracts the time history of a field at a single point from an OpenFOAM case.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the action.</p></li>
+<li><p><strong>quantity</strong> (<em>str</em>) – Name of the OpenFOAM field to extract (e.g. ‘U’, ‘p’).</p></li>
+<li><p><strong>point_idx</strong> (<em>int</em><em> or </em><a class="reference internal" href="#kunene.variables.Variable" title="kunene.variables.Variable"><em>Variable</em></a>) – Index of the point in the mesh to sample.</p></li>
+<li><p><strong>field_variable</strong> (<em>str</em>) – deprecated alias of quantity.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_History.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val_dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_History.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve/compute for action or graph.
+An action will return any computed results.</p>
+<p>A graph will append any computed results to
+val_dict and return that.
+So A.solve( {‘v1’:1.2} ) may return {‘v1’:1.2, ‘A’:3.4},
+where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>val_dict</strong> (<em>dict</em>) – variable values and input of any type.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict with all results and inputs</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_Mesh">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.openfoam_actions.</span></span><span class="sig-name descname"><span class="pre">OpenFOAM_Mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_Mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Action that returns the mesh of an OpenFOAM case with its cells grouped by
+VTK cell type, as <code class="docutils literal notranslate"><span class="pre">VTK_MetaData</span></code> does: <code class="docutils literal notranslate"><span class="pre">{'coords',</span> <span class="pre">'cells',</span> <span class="pre">'cell_ids',</span>
+<span class="pre">'time'}</span></code>, with <code class="docutils literal notranslate"><span class="pre">cells</span></code> mapping a VTK type (12 hexahedron, 13 wedge, 14
+pyramid, 10 tetra) to an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">k)</span></code> connectivity array and <code class="docutils literal notranslate"><span class="pre">cell_ids</span></code>
+giving the OpenFOAM cell index of each row. Polyhedra (42) are a list with,
+per cell, the list of its faces. See <a class="reference internal" href="#module-kunene.util.openfoam_vtk" title="kunene.util.openfoam_vtk"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.util.openfoam_vtk</span></code></a>.</p>
+<p>The case is read in memory by VTK’s OpenFOAM reader; <code class="docutils literal notranslate"><span class="pre">foamToVTK</span></code> need
+not have run. Needs pyvista (<code class="docutils literal notranslate"><span class="pre">kunene[vtk]</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – Name of the action.</p></li>
+<li><p><strong>time</strong> (<em>float</em><em> or </em><a class="reference internal" href="#kunene.variables.Variable" title="kunene.variables.Variable"><em>Variable</em></a><em>, </em><em>optional</em>) – time to read the mesh at, -1 (the
+default) for the last. Matters only for a moving mesh.</p></li>
+<li><p><strong>patches</strong> (<em>bool</em><em>, </em><em>optional</em>) – also return the boundary patches, under
+<code class="docutils literal notranslate"><span class="pre">'patches'</span></code>, each with its own <code class="docutils literal notranslate"><span class="pre">coords</span></code>/<code class="docutils literal notranslate"><span class="pre">cells</span></code>/<code class="docutils literal notranslate"><span class="pre">cell_ids</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.OpenFOAM_Mesh.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val_dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.OpenFOAM_Mesh.solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve/compute for action or graph.
+An action will return any computed results.</p>
+<p>A graph will append any computed results to
+val_dict and return that.
+So A.solve( {‘v1’:1.2} ) may return {‘v1’:1.2, ‘A’:3.4},
+where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>val_dict</strong> (<em>dict</em>) – variable values and input of any type.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict with all results and inputs</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.openfoam_actions.foam_to_vtk_cmd">
+<span class="sig-prename descclassname"><span class="pre">kunene.openfoam_actions.</span></span><span class="sig-name descname"><span class="pre">foam_to_vtk_cmd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.openfoam_actions.foam_to_vtk_cmd" title="Link to this definition">¶</a></dt>
+<dd><p>The VTK converter of the OpenFOAM on PATH: OpenFOAM.com calls it
+<code class="docutils literal notranslate"><span class="pre">foamToVtk</span></code>, OpenFOAM.org (the Foundation release) <code class="docutils literal notranslate"><span class="pre">foamToVTK</span></code>.
+<code class="docutils literal notranslate"><span class="pre">foamToVtk</span></code> when neither is found, so the error names the usual one.</p>
+</dd></dl>
+
+<p id="module-kunene.util.openfoam_vtk">Read an OpenFOAM case in memory through VTK’s OpenFOAM reader (via pyvista).</p>
+<p>The case is read straight from <code class="docutils literal notranslate"><span class="pre">constant/polyMesh</span></code> and the time directories:
+<code class="docutils literal notranslate"><span class="pre">foamToVTK</span></code> need not have run and no file is written, apart from the empty
+<code class="docutils literal notranslate"><span class="pre">&lt;case&gt;.foam</span></code> marker the reader is opened with (the same file
+<code class="docutils literal notranslate"><span class="pre">paraFoam</span> <span class="pre">-builtin</span> <span class="pre">-touch</span></code> creates).</p>
+<p>Cells are returned grouped by VTK cell type, in the format of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">kunene.vtk_actions.VTK_MetaData</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;coords&#39;</span><span class="p">:</span>   <span class="p">(</span><span class="n">n_points</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="nb">float</span> <span class="n">array</span><span class="p">,</span>
+ <span class="s1">&#39;cells&#39;</span><span class="p">:</span>    <span class="p">{</span><span class="n">vtk_type</span><span class="p">:</span> <span class="n">connectivity</span><span class="p">},</span>
+ <span class="s1">&#39;cell_ids&#39;</span><span class="p">:</span> <span class="p">{</span><span class="n">vtk_type</span><span class="p">:</span> <span class="p">(</span><span class="n">n</span><span class="p">,)</span> <span class="nb">int</span> <span class="n">array</span><span class="p">}}</span>
+</pre></div>
+</div>
+<p>For a fixed-size type (tetra 10, hexahedron 12, wedge 13, pyramid 14, and on a
+patch triangle 5 and quad 9) the connectivity is an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">k)</span></code> int array in
+VTK node order. A variable-size type – polyhedron (42) in the internal mesh,
+polygon (7) on a patch – is a list with one entry per cell: for a polygon its
+point ids, for a polyhedron a list of its faces, each an array of point ids.
+<code class="docutils literal notranslate"><span class="pre">cell_ids</span></code> gives the OpenFOAM cell index of each row, so a cell field (which
+is in OpenFOAM cell order) is picked per type as <code class="docutils literal notranslate"><span class="pre">field[cell_ids[12]]</span></code>.</p>
+<p>pyvista is imported only when a case is read, so the module can be imported
+without it; <a class="reference internal" href="#kunene.util.openfoam_vtk.available" title="kunene.util.openfoam_vtk.available"><code class="xref py py-func docutils literal notranslate"><span class="pre">available()</span></code></a> tells whether it can be used.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.available">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.available" title="Link to this definition">¶</a></dt>
+<dd><p>True when pyvista (and so VTK) can be imported.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.case_marker">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">case_marker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.case_marker" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">*.foam</span></code> file the reader opens the case with. An existing one is
+used; otherwise <code class="docutils literal notranslate"><span class="pre">&lt;case</span> <span class="pre">name&gt;.foam</span></code> is created (empty), as
+<code class="docutils literal notranslate"><span class="pre">paraFoam</span> <span class="pre">-builtin</span> <span class="pre">-touch</span></code> would.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.group_cells">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">group_cells</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.group_cells" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(cells,</span> <span class="pre">cell_ids)</span></code> of a VTK grid, grouped by cell type: see the module
+docstring for the format. Only the types present get a key.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.open_case">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">open_case</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.open_case" title="Link to this definition">¶</a></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">pyvista.OpenFOAMReader</span></code> on the case in <code class="docutils literal notranslate"><span class="pre">case_dir</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.read_field">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">read_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Location.CELL</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.read_field" title="Link to this definition">¶</a></dt>
+<dd><p>A field of the internal mesh at <code class="docutils literal notranslate"><span class="pre">time</span></code> (<code class="docutils literal notranslate"><span class="pre">-1</span></code> for the last).</p>
+<p><code class="docutils literal notranslate"><span class="pre">Location.CELL</span></code> (and <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code>) returns the cell values in OpenFOAM
+cell order, <code class="docutils literal notranslate"><span class="pre">(n_cells,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(n_cells,</span> <span class="pre">3)</span></code>; <code class="docutils literal notranslate"><span class="pre">Location.NODAL</span></code>
+returns point values interpolated by VTK, <code class="docutils literal notranslate"><span class="pre">(n_points,)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">(n_points,</span> <span class="pre">3)</span></code>. A uniform field is returned expanded to every cell.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.read_mesh">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">read_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.read_mesh" title="Link to this definition">¶</a></dt>
+<dd><p>The mesh of an OpenFOAM case, cells grouped by VTK type (module docstring).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>case_dir</strong> – the case directory.</p></li>
+<li><p><strong>time</strong> – the time to read the mesh at, <code class="docutils literal notranslate"><span class="pre">-1</span></code> for the last; it matters
+only for a moving mesh.</p></li>
+<li><p><strong>patches</strong> – also return the boundary patches, under <code class="docutils literal notranslate"><span class="pre">'patches'</span></code>, as
+<code class="docutils literal notranslate"><span class="pre">{patch_name:</span> <span class="pre">{'coords',</span> <span class="pre">'cells',</span> <span class="pre">'cell_ids'}}</span></code>. A patch has its
+own point numbering, and its <code class="docutils literal notranslate"><span class="pre">cell_ids</span></code> count its own faces.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.openfoam_vtk.select_time">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.openfoam_vtk.</span></span><span class="sig-name descname"><span class="pre">select_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.openfoam_vtk.select_time" title="Link to this definition">¶</a></dt>
+<dd><p>Make <code class="docutils literal notranslate"><span class="pre">time</span></code> the reader’s active time and return it. <code class="docutils literal notranslate"><span class="pre">-1</span></code> (or <code class="docutils literal notranslate"><span class="pre">None</span></code>)
+is the last time; any other value must match a time directory (compared
+with <code class="docutils literal notranslate"><span class="pre">np.isclose</span></code>, so <code class="docutils literal notranslate"><span class="pre">0.5</span></code> finds the directory <code class="docutils literal notranslate"><span class="pre">0.5</span></code>).</p>
 </dd></dl>
 
 <dl class="py class" id="module-kunene.remote_actions">
@@ -1686,6 +2133,20 @@ given are compared (<code class="docutils literal notranslate"><span class="pre"
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kunene.simulation_iterator.SimulationIterator.from_spec">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.simulation_iterator.SimulationIterator.from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Rebuild an action from the dict <a class="reference internal" href="#kunene.simulation_iterator.SimulationIterator.to_spec" title="kunene.simulation_iterator.SimulationIterator.to_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_spec()</span></code></a> produced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – one action’s spec.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>WorkAction</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kunene.simulation_iterator.SimulationIterator.gather_outputs">
 <span class="sig-name descname"><span class="pre">gather_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.simulation_iterator.SimulationIterator.gather_outputs" title="Link to this definition">¶</a></dt>
 <dd><p>The action outputs of every completed job in the results directory,
@@ -1907,6 +2368,28 @@ order the design points were given.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kunene.simulation_iterator.SimulationIterator.to_spec">
+<span class="sig-name descname"><span class="pre">to_spec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kunene.simulation_iterator.SimulationIterator.to_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Describe this action as plain data, for <code class="xref py py-func docutils literal notranslate"><span class="pre">kunene.save_workflow()</span></code>.</p>
+<p>The generic implementation replays the constructor: it records the
+arguments the action was built with (captured by
+<code class="docutils literal notranslate"><span class="pre">_capture_init_args</span></code>). A container whose children do not arrive
+through <code class="docutils literal notranslate"><span class="pre">__init__</span></code> – a <code class="docutils literal notranslate"><span class="pre">DirectedGraph</span></code>, a <code class="docutils literal notranslate"><span class="pre">WorkArea</span></code>, a
+<code class="docutils literal notranslate"><span class="pre">SimulationIterator</span></code> – overrides this and <code class="docutils literal notranslate"><span class="pre">from_spec</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{'type':</span> <span class="pre">...,</span> <span class="pre">'name':</span> <span class="pre">...,</span> <span class="pre">'args':</span> <span class="pre">{...}}</span></code></p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – an argument cannot be written to a spec.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kunene.simulation_iterator.SimulationIterator.variables_of">
 <span class="sig-name descname"><span class="pre">variables_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.simulation_iterator.SimulationIterator.variables_of" title="Link to this definition">¶</a></dt>
 <dd><p>The variable values a job was run with (job name or Path).</p>
@@ -1998,6 +2481,392 @@ honest about what cleanup takes away again.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-kunene.util.solver_termination">Did a solver run finish? Read from its log, not from its exit code.</p>
+<p>A solver can fail without a non-zero exit code: it writes the reason to its
+log and exits 0. The rule here is that <strong>a run succeeded only if its log
+says so</strong> – a missing success message is a failure even with exit code 0,
+and the reason, when the log gives one, is what the error reports.</p>
+<p>A <a class="reference internal" href="#kunene.util.solver_termination.TerminationRule" title="kunene.util.solver_termination.TerminationRule"><code class="xref py py-class docutils literal notranslate"><span class="pre">TerminationRule</span></code></a> says how one solver reports finishing (which
+logs, which success and failure lines); <a class="reference internal" href="#kunene.util.solver_termination.check_termination" title="kunene.util.solver_termination.check_termination"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_termination()</span></code></a> applies
+it to a run directory and returns a <a class="reference internal" href="#kunene.util.solver_termination.Termination" title="kunene.util.solver_termination.Termination"><code class="xref py py-class docutils literal notranslate"><span class="pre">Termination</span></code></a>;
+<a class="reference internal" href="#kunene.util.solver_termination.failure_message" title="kunene.util.solver_termination.failure_message"><code class="xref py py-func docutils literal notranslate"><span class="pre">failure_message()</span></code></a> turns a failed one into the text of an error.
+<code class="docutils literal notranslate"><span class="pre">WorkAction._check_termination</span></code> is the hook a solver action calls with
+these (see <code class="docutils literal notranslate"><span class="pre">kunene/actions.py</span></code>).</p>
+<p>Same contract as <code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.util.solver_progress</span></code>, whose time parsers a
+rule reuses: these functions take files or text and never raise on missing
+or malformed input. Logs reach several MB, so only their end is read (and
+their start, when the rule needs something written near the top).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.util.solver_termination.</span></span><span class="sig-name descname"><span class="pre">Termination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">details</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">termination_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">searched</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.solver_termination.Termination" title="Link to this definition">¶</a></dt>
+<dd><p>How a run ended, as its logs tell it.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.state" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>, <code class="docutils literal notranslate"><span class="pre">ERROR</span></code>, <code class="docutils literal notranslate"><span class="pre">INCOMPLETE</span></code> (no marker at all) or
+<code class="docutils literal notranslate"><span class="pre">NO_LOG</span></code> (none of the rule’s logs exists).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.log">
+<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.log" title="Link to this definition">¶</a></dt>
+<dd><p>the file the verdict came from, relative to the run directory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.reason" title="Link to this definition">¶</a></dt>
+<dd><p>the failure’s reason, e.g. <code class="docutils literal notranslate"><span class="pre">'License</span> <span class="pre">not</span> <span class="pre">found'</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.details" title="Link to this definition">¶</a></dt>
+<dd><p>the context lines after the failure line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.warnings" title="Link to this definition">¶</a></dt>
+<dd><p>lines matched by the rule’s warnings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.last_time">
+<span class="sig-name descname"><span class="pre">last_time</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.last_time" title="Link to this definition">¶</a></dt>
+<dd><p>the last simulated time, if the log has one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.termination_time">
+<span class="sig-name descname"><span class="pre">termination_time</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.termination_time" title="Link to this definition">¶</a></dt>
+<dd><p>the time the run should have reached, if known.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.tail">
+<span class="sig-name descname"><span class="pre">tail</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.tail" title="Link to this definition">¶</a></dt>
+<dd><p>the last lines of the log, for a message without a reason.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.Termination.searched">
+<span class="sig-name descname"><span class="pre">searched</span></span><a class="headerlink" href="#kunene.util.solver_termination.Termination.searched" title="Link to this definition">¶</a></dt>
+<dd><p>the rule’s log names, for a message when there is no log.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.TerminationRule">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.util.solver_termination.</span></span><span class="sig-name descname"><span class="pre">TerminationRule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">success</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">failure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">banner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">termination_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'utf-8-sig'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">262144</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.solver_termination.TerminationRule" title="Link to this definition">¶</a></dt>
+<dd><p>How one solver says it finished.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>logs</strong> – files to read, relative to the run directory, in order of
+preference; globs allowed. All existing ones are searched for
+the markers; the first existing one supplies the tail and the
+times when none of them has a marker.</p></li>
+<li><p><strong>success</strong> – regexes; a match means normal termination.</p></li>
+<li><p><strong>failure</strong> – regexes; a match means error termination, and wins over a
+success match (a restart may append to a log that already
+reports success). A named group <code class="docutils literal notranslate"><span class="pre">reason</span></code> becomes the reason.</p></li>
+<li><p><strong>context</strong> – regex for the detail lines that follow a failure line
+(consecutive matching lines; up to <code class="docutils literal notranslate"><span class="pre">CONTEXT_GAP</span></code> other lines
+may come first). The text after the match is the detail.</p></li>
+<li><p><strong>warnings</strong> – regexes for lines worth a warning even on success, e.g. a
+licence about to expire. Searched in the start of the log too.</p></li>
+<li><p><strong>banner</strong> – regex for lines to leave out of the tail.</p></li>
+<li><p><strong>run_time</strong> – a <code class="xref py py-mod docutils literal notranslate"><span class="pre">solver_progress</span></code> parser: the last
+simulated time in the log text.</p></li>
+<li><p><strong>termination_time</strong> – a parser for the time the run should reach, from
+the log text (start and end of the log).</p></li>
+<li><p><strong>encoding</strong> – logs may start with a BOM; CRLF line ends are fine.</p></li>
+<li><p><strong>tail_bytes</strong> – how much of the end of each log is read.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.check_termination">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.solver_termination.</span></span><span class="sig-name descname"><span class="pre">check_termination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.solver_termination.check_termination" title="Link to this definition">¶</a></dt>
+<dd><p>Read the logs <code class="docutils literal notranslate"><span class="pre">rule</span></code> names in <code class="docutils literal notranslate"><span class="pre">run_dir</span></code> and say how the run ended.</p>
+<p>A failure line in any log makes the run <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> (the last one, in the
+first log that has one); otherwise a success line in any log makes it
+<code class="docutils literal notranslate"><span class="pre">NORMAL</span></code>; with neither it is <code class="docutils literal notranslate"><span class="pre">INCOMPLETE</span></code>; without any log
+<code class="docutils literal notranslate"><span class="pre">NO_LOG</span></code>. Never raises.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rule</strong> (<a class="reference internal" href="#kunene.util.solver_termination.TerminationRule" title="kunene.util.solver_termination.TerminationRule"><em>TerminationRule</em></a>) – how the solver reports finishing.</p></li>
+<li><p><strong>run_dir</strong> (<em>str</em><em>|</em><em>Path</em>) – the directory the solver ran in.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Termination</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.describe_returncode">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.solver_termination.</span></span><span class="sig-name descname"><span class="pre">describe_returncode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">returncode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.solver_termination.describe_returncode" title="Link to this definition">¶</a></dt>
+<dd><p>Human-readable interpretation of a subprocess return code.</p>
+<p>A process killed by a signal is reported as a negative code by
+subprocess, or as 128+signum by a wrapper shell script.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.util.solver_termination.failure_message">
+<span class="sig-prename descclassname"><span class="pre">kunene.util.solver_termination.</span></span><span class="sig-name descname"><span class="pre">failure_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">termination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">returncode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.util.solver_termination.failure_message" title="Link to this definition">¶</a></dt>
+<dd><p>The text of the error for a run that did not end normally: one readable
+line with the reason and the log, then the time reached, the exit code,
+and – only when the log gives no reason – its last lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>termination</strong> (<a class="reference internal" href="#kunene.util.solver_termination.Termination" title="kunene.util.solver_termination.Termination"><em>Termination</em></a><em>|</em><em>None</em>) – None when no rule was checked.</p></li>
+<li><p><strong>solver</strong> (<em>str</em>) – the solver’s name, e.g. <code class="docutils literal notranslate"><span class="pre">'Abstrao'</span></code>.</p></li>
+<li><p><strong>run_dir</strong> (<em>str</em><em>|</em><em>Path</em>) – the directory it ran in.</p></li>
+<li><p><strong>returncode</strong> (<em>int</em><em>|</em><em>None</em>) – the solver’s exit code.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-kunene.action_spec">Save and reload a kunene workflow as plain data.</p>
+<p>A workflow is written as a JSON document naming each action’s class and
+the arguments it was constructed with; loading looks the class up in
+<code class="docutils literal notranslate"><span class="pre">WorkAction._registry</span></code> and calls it. Nothing in the file is executed, so
+a spec can be written by a GUI, reviewed in a diff, or accepted from a
+colleague – unlike a pickled graph, which is code. It also survives a
+kunene upgrade that a pickle would not: the file records constructor
+arguments, not the attribute layout of the classes.</p>
+<blockquote>
+<div><p>from kunene import save_workflow, load_workflow</p>
+<p>save_workflow( itr, ‘crash.kunene.json’ )
+itr = load_workflow( ‘crash.kunene.json’ )</p>
+</div></blockquote>
+<p>Argument values use the plain-data whitelist of
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.serialization</span></code> extended with the kunene types that appear in
+constructors: <code class="docutils literal notranslate"><span class="pre">Variable</span></code>, <code class="docutils literal notranslate"><span class="pre">Path</span></code>, <code class="docutils literal notranslate"><span class="pre">Cleanup</span></code> and the enums of
+<code class="docutils literal notranslate"><span class="pre">kunene.args</span></code>. The gRPC whitelist itself is deliberately left alone: a
+spec may carry a Variable, a wire payload may not.</p>
+<p>Actions describe themselves through <code class="docutils literal notranslate"><span class="pre">to_spec()</span></code>/<code class="docutils literal notranslate"><span class="pre">from_spec()</span></code>. The
+implementation on <code class="docutils literal notranslate"><span class="pre">WorkAction</span></code> is generic – it replays the recorded
+constructor arguments – so an action of your own needs nothing beyond
+being importable. Only the containers, whose children arrive through
+<code class="docutils literal notranslate"><span class="pre">add_action</span></code> rather than through <code class="docutils literal notranslate"><span class="pre">__init__</span></code>, override them.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.action_from_spec">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">action_from_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.action_from_spec" title="Link to this definition">¶</a></dt>
+<dd><p>Build one action from its spec.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – <code class="docutils literal notranslate"><span class="pre">{'type':</span> <span class="pre">...,</span> <span class="pre">'name':</span> <span class="pre">...,</span> <span class="pre">'args':</span> <span class="pre">{...}}</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>WorkAction</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – the spec names a class this kunene does not know.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.apply_state">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">apply_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.apply_state" title="Link to this definition">¶</a></dt>
+<dd><p>Assign the <code class="docutils literal notranslate"><span class="pre">state</span></code> section of a spec onto a freshly built action.</p>
+<p>Kept apart from the constructor arguments because these settings do not
+depend on the class taking a keyword for them: <code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> and
+<code class="docutils literal notranslate"><span class="pre">upper_bound</span></code> exist on every action through <code class="docutils literal notranslate"><span class="pre">WorkAction.__init__</span></code>,
+but hardly any subclass forwards them through its own signature. Nothing
+validates a bound in an action’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code>, so assigning it here
+bypasses no check.</p>
+<p>Only names the class declares in <code class="docutils literal notranslate"><span class="pre">_spec_state</span></code> are assigned; anything
+else is a section written by a kunene that knows more than this one, and
+is reported rather than set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>action</strong> (<a class="reference internal" href="#kunene.actions.WorkAction" title="kunene.actions.WorkAction"><em>WorkAction</em></a>) – the action just built.</p></li>
+<li><p><strong>d</strong> (<em>dict</em>) – that action’s spec.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the same action.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.actions.WorkAction" title="kunene.actions.WorkAction">WorkAction</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.decode_args">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">decode_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.decode_args" title="Link to this definition">¶</a></dt>
+<dd><p>Reverse <a class="reference internal" href="#kunene.action_spec.encode_args" title="kunene.action_spec.encode_args"><code class="xref py py-func docutils literal notranslate"><span class="pre">encode_args()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.encode_args">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">encode_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.encode_args" title="Link to this definition">¶</a></dt>
+<dd><p>Encode a mapping of constructor arguments as plain data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> (<em>dict</em>) – argument name -&gt; value.</p></li>
+<li><p><strong>path</strong> (<em>str</em>) – location reported in an error message.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON-compatible.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – a value cannot be written to a spec.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.load_workflow">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">load_workflow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.load_workflow" title="Link to this definition">¶</a></dt>
+<dd><p>Rebuild a workflow written by <a class="reference internal" href="#kunene.action_spec.save_workflow" title="kunene.action_spec.save_workflow"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_workflow()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em>|</em><em>Path</em>) – the spec file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>ready to <code class="docutils literal notranslate"><span class="pre">solve()</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#kunene.actions.WorkAction" title="kunene.actions.WorkAction">WorkAction</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – the file is not a workflow spec, was written by a
+    newer format, or names an action this kunene does not know.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.register_enum">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">register_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enum_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.register_enum" title="Link to this definition">¶</a></dt>
+<dd><p>Allow an enum to be used as a constructor argument of an action.</p>
+<p>Only enums registered here can be written to a spec or read back from
+one, so that decoding a file never reaches for a class the file names.
+kunene registers its own (<code class="docutils literal notranslate"><span class="pre">EvalType</span></code>, <code class="docutils literal notranslate"><span class="pre">JobType</span></code>, <code class="docutils literal notranslate"><span class="pre">Location</span></code>) and
+those its actions take from lasso; register an enum of your own before
+saving or loading a workflow whose actions use it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>enum_class</strong> (<em>type</em>) – an Enum subclass.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – the name written to the file. Defaults to the class
+name, and must be unique across registered enums.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – the name is already registered to a different class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.save_workflow">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">save_workflow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.save_workflow" title="Link to this definition">¶</a></dt>
+<dd><p>Write a workflow to a JSON file.</p>
+<p>What is saved is the <em>definition</em> – the actions, their arguments and
+the edges between them – not the results of a run, which belong to the
+results directory (<code class="docutils literal notranslate"><span class="pre">actions_output.pkl</span></code> and the job index).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>action</strong> (<a class="reference internal" href="#kunene.actions.WorkAction" title="kunene.actions.WorkAction"><em>WorkAction</em></a>) – the workflow to save.</p></li>
+<li><p><strong>path</strong> (<em>str</em><em>|</em><em>Path</em>) – file to write.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the file written.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#kunene.errors.SpecError" title="kunene.errors.SpecError"><strong>SpecError</strong></a> – an argument of some action cannot be written.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="kunene.action_spec.workflow_spec">
+<span class="sig-prename descclassname"><span class="pre">kunene.action_spec.</span></span><span class="sig-name descname"><span class="pre">workflow_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.action_spec.workflow_spec" title="Link to this definition">¶</a></dt>
+<dd><p>The full spec document for a workflow, as a dict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<a class="reference internal" href="#kunene.actions.WorkAction" title="kunene.actions.WorkAction"><em>WorkAction</em></a>) – any action; usually the top-level one (a
+<code class="docutils literal notranslate"><span class="pre">SimulationIterator</span></code>, a <code class="docutils literal notranslate"><span class="pre">WorkArea</span></code> or a graph).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2105,9 +2974,12 @@ being cleaned.</p>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.errors.ParameterError"><code class="docutils literal notranslate"><span class="pre">ParameterError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.errors.SerializationError"><code class="docutils literal notranslate"><span class="pre">SerializationError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.errors.SolverError"><code class="docutils literal notranslate"><span class="pre">SolverError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.errors.SolverTerminationError"><code class="docutils literal notranslate"><span class="pre">SolverTerminationError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.errors.SpawnError"><code class="docutils literal notranslate"><span class="pre">SpawnError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.errors.SpecError"><code class="docutils literal notranslate"><span class="pre">SpecError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.actions.MathEvaluation"><code class="docutils literal notranslate"><span class="pre">MathEvaluation</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.actions.WorkAction"><code class="docutils literal notranslate"><span class="pre">WorkAction</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.actions.rename_deprecated_kwarg"><code class="docutils literal notranslate"><span class="pre">rename_deprecated_kwarg()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.actions.render_tree"><code class="docutils literal notranslate"><span class="pre">render_tree()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.actions.validate_action_name"><code class="docutils literal notranslate"><span class="pre">validate_action_name()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.variables.FloatVariable"><code class="docutils literal notranslate"><span class="pre">FloatVariable</span></code></a></li>
@@ -2122,6 +2994,18 @@ being cleaned.</p>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.d3plot_actions.d3plot_File"><code class="docutils literal notranslate"><span class="pre">d3plot_File</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.jinja_actions.JinjaReplace"><code class="docutils literal notranslate"><span class="pre">JinjaReplace</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.jinja_actions.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.OpenFOAMAnalysis"><code class="docutils literal notranslate"><span class="pre">OpenFOAMAnalysis</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.OpenFOAM_Field"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_Field</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.OpenFOAM_History"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_History</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.OpenFOAM_Mesh"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_Mesh</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.foam_to_vtk_cmd"><code class="docutils literal notranslate"><span class="pre">foam_to_vtk_cmd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.available"><code class="docutils literal notranslate"><span class="pre">available()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.case_marker"><code class="docutils literal notranslate"><span class="pre">case_marker()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.group_cells"><code class="docutils literal notranslate"><span class="pre">group_cells()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.open_case"><code class="docutils literal notranslate"><span class="pre">open_case()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.read_field"><code class="docutils literal notranslate"><span class="pre">read_field()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.read_mesh"><code class="docutils literal notranslate"><span class="pre">read_mesh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.openfoam_vtk.select_time"><code class="docutils literal notranslate"><span class="pre">select_time()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.remote_actions.KuneneService"><code class="docutils literal notranslate"><span class="pre">KuneneService</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.remote_actions.NamedServerAction"><code class="docutils literal notranslate"><span class="pre">NamedServerAction</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.remote_actions.RemoteAction"><code class="docutils literal notranslate"><span class="pre">RemoteAction</span></code></a></li>
@@ -2143,6 +3027,19 @@ being cleaned.</p>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.simulation_iterator.values_match"><code class="docutils literal notranslate"><span class="pre">values_match()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.cleanup.clean_run_dir"><code class="docutils literal notranslate"><span class="pre">clean_run_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.cleanup.marks_removed"><code class="docutils literal notranslate"><span class="pre">marks_removed()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.solver_termination.Termination"><code class="docutils literal notranslate"><span class="pre">Termination</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.solver_termination.TerminationRule"><code class="docutils literal notranslate"><span class="pre">TerminationRule</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.solver_termination.check_termination"><code class="docutils literal notranslate"><span class="pre">check_termination()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.solver_termination.describe_returncode"><code class="docutils literal notranslate"><span class="pre">describe_returncode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.util.solver_termination.failure_message"><code class="docutils literal notranslate"><span class="pre">failure_message()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.action_from_spec"><code class="docutils literal notranslate"><span class="pre">action_from_spec()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.apply_state"><code class="docutils literal notranslate"><span class="pre">apply_state()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.decode_args"><code class="docutils literal notranslate"><span class="pre">decode_args()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.encode_args"><code class="docutils literal notranslate"><span class="pre">encode_args()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.load_workflow"><code class="docutils literal notranslate"><span class="pre">load_workflow()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.register_enum"><code class="docutils literal notranslate"><span class="pre">register_enum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.save_workflow"><code class="docutils literal notranslate"><span class="pre">save_workflow()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.action_spec.workflow_spec"><code class="docutils literal notranslate"><span class="pre">workflow_spec()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.args.Cleanup"><code class="docutils literal notranslate"><span class="pre">Cleanup</span></code></a></li>
 </ul>
 </li>
@@ -2174,7 +3071,7 @@ being cleaned.</p>
         <li class="right" >
           <a href="remote.html" title="Remote Execution"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
       </ul>
     </div>

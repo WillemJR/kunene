@@ -23,6 +23,12 @@ API Reference
 .. automodule:: kunene.jinja_actions
    :members:
 
+.. automodule:: kunene.openfoam_actions
+   :members:
+
+.. automodule:: kunene.util.openfoam_vtk
+   :members:
+
 .. automodule:: kunene.remote_actions
    :members:
 
@@ -33,6 +39,12 @@ API Reference
    :members:
 
 .. automodule:: kunene.cleanup
+   :members:
+
+.. automodule:: kunene.util.solver_termination
+   :members:
+
+.. automodule:: kunene.action_spec
    :members:
 
 .. autoclass:: kunene.args.Cleanup

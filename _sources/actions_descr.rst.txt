@@ -7,7 +7,7 @@ extracting results from an analysis.
 
 Some actions are used for control e.g. to set up the simulation as a graph where some actions depend on other actions.
 
-The diagram below illustrates a workflow where a single geometry creation step leads to two parallel analysis branches: one for OpenRadioss and another for LS-DYNA. Each branch includes meshing and parameterization steps, and finally, the results from both solvers are combined to compute the overall design performance.
+The diagram below illustrates a workflow where a single geometry creation step leads to two parallel analysis branches: one for OpenCourant/OpenRadioss and another for LS-DYNA. Each branch includes meshing and parameterization steps, and finally, the results from both solvers are combined to compute the overall design performance.
 
 .. image:: _static/workflow_graph.svg
    :align: center
@@ -94,7 +94,7 @@ To use a WorkFlow to evaluate actions sequentially:
     wf = WorkFlow(name="SpringWorkFlow")
     wf.add_action( DynaAnalysis(name="RunSpring", input_path="spring.k") )
     d3p = d3plot_File( name='d3p' )
-    d3p.NodalValue(name='n5', state=1, nid=5, component= 'node_displacement'  )
+    d3p.NodalValue(name='n5', state=1, nid=5, quantity='node_displacement'  )
     wf.add_action( d3p )
 
     ret = wf.solve( {'K': 100.} )
@@ -103,7 +103,7 @@ To use a WorkFlow to evaluate actions sequentially:
     print( 'Displacement of node 5', ret['d3p']['n5'] )
 
 To use a DirectedGraph.  The example below runs the same spring deck
-through two solvers and compares the answers — an OpenRadioss branch and
+through two solvers and compares the answers — an OpenCourant/OpenRadioss branch and
 an LS-DYNA branch that execute independently, and a merge action that
 waits for both:
 
@@ -117,14 +117,14 @@ waits for both:
 
     dg = DirectedGraph( name='MDO', asynch=True )
 
-    # OpenRadioss branch: the LS-DYNA deck run by OpenRadioss
+    # OpenCourant/OpenRadioss branch: the LS-DYNA deck run by OpenCourant/OpenRadioss
     rad_wf = WorkFlow( name='RadiossBranch' )
     rad_wf.add_action( RadiossUsingDynaInput( name='rad',
                                               cmd='rad_dyna_inp',
                                               input_path='spring.k',
                                               create_d3plot=True ) )
     rad_d3p = d3plot_File( name='d3p' )
-    rad_d3p.NodalValue( name='rad_n5', state=1, nid=5, component='node_displacement' )
+    rad_d3p.NodalValue( name='rad_n5', state=1, nid=5, quantity='node_displacement' )
     rad_wf.add_action( rad_d3p )
 
     rr = dg.add_action( WorkArea( rad_wf, copy_paths=['path/to/spring.k'] ) )
@@ -133,14 +133,14 @@ waits for both:
     dyna_wf = WorkFlow( name='DynaBranch' )
     dyna_wf.add_action( DynaAnalysis( name='RunSpring', input_path='spring.k' ) )
     dyna_d3p = d3plot_File( name='dyna_field' )
-    dyna_d3p.NodalValue( name='dyna_n5', state=1, nid=5, component='node_displacement' )
+    dyna_d3p.NodalValue( name='dyna_n5', state=1, nid=5, quantity='node_displacement' )
     dyna_wf.add_action( dyna_d3p )
 
     rs = dg.add_action( WorkArea( dyna_wf, copy_paths=['path/to/spring.k'] ) )
 
     # Merge back: runs once both branches have finished
     dg.add_action( MathEvaluation( name='solver_diff',
-                                   cmd='abs( rad_n5 - dyna_n5 )' ),
+                                   expression='abs( rad_n5 - dyna_n5 )' ),
                    parents=[ rr, rs ] )
 
     ret = dg.solve( {'K': 100.} )

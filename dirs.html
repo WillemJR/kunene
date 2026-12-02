@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Work areas and design studies &#8212; kunene 1.3.0 documentation</title>
+    <title>Work areas and design studies &#8212; kunene 1.6.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
     
-    <script src="_static/documentation_options.js?v=1f29e9d3"></script>
+    <script src="_static/documentation_options.js?v=72d88caf"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     
@@ -33,7 +33,7 @@
         <li class="right" >
           <a href="actions_descr.html" title="A graph of actions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Work areas and design studies</a></li> 
       </ul>
     </div>  
@@ -317,7 +317,7 @@ points without a completed job are evaluated.</p>
 <section id="cleaning-up-bulk-solver-output">
 <h2>Cleaning up bulk solver output<a class="headerlink" href="#cleaning-up-bulk-solver-output" title="Link to this heading">¶</a></h2>
 <p>It is easy to fill up a disk by keeping all the solver output in every job directory.
-The solver output being the plot databases, the OpenRadioss animation files, the converted VTK, etc.
+The solver output being the plot databases, the OpenCourant/OpenRadioss animation files, the converted VTK, etc.
 Pass a <code class="docutils literal notranslate"><span class="pre">Cleanup</span></code> policy to have them removed once a run has finished:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">kunene</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cleanup</span>
 
@@ -336,7 +336,7 @@ policy normally names no files at all:</p>
 <dt><code class="docutils literal notranslate"><span class="pre">Cleanup(remove='bulk')</span></code></dt><dd><p>The default.  The field output the actions declare as disposable:
 <code class="docutils literal notranslate"><span class="pre">d3plot*</span></code>, <code class="docutils literal notranslate"><span class="pre">d3thdt*</span></code>, <code class="docutils literal notranslate"><span class="pre">d3dump*</span></code>, <code class="docutils literal notranslate"><span class="pre">runrsf*</span></code>, <code class="docutils literal notranslate"><span class="pre">binout*</span></code> for
 LS-DYNA; the animation and restart files (plus the d3plot and VTK
-conversions, when those are enabled) for OpenRadioss; <code class="docutils literal notranslate"><span class="pre">VTK/</span></code> and
+conversions, when those are enabled) for OpenCourant/OpenRadioss; <code class="docutils literal notranslate"><span class="pre">VTK/</span></code> and
 <code class="docutils literal notranslate"><span class="pre">processor*</span></code> for OpenFOAM.  Input decks, solver logs and small
 time-history files are never in this set — they are what a finished
 run is read back with.</p>
@@ -459,7 +459,7 @@ SpringWorkFlow/   (results root)
         <li class="right" >
           <a href="actions_descr.html" title="A graph of actions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Work areas and design studies</a></li> 
       </ul>
     </div>

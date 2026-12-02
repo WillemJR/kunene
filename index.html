@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Kunene &#8212; kunene 1.3.0 documentation</title>
+    <title>Kunene &#8212; kunene 1.6.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
     
-    <script src="_static/documentation_options.js?v=1f29e9d3"></script>
+    <script src="_static/documentation_options.js?v=72d88caf"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     
@@ -29,7 +29,7 @@
         <li class="right" >
           <a href="actions_descr.html" title="A graph of actions"
              accesskey="N">next</a> |</li>
-        <li class="nav-item nav-item-0"><a href="#">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="#">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Kunene</a></li> 
       </ul>
     </div>  
@@ -42,7 +42,7 @@
   <section id="kunene">
 <h1>Kunene<a class="headerlink" href="#kunene" title="Link to this heading">¶</a></h1>
 <p>A Python module for orchestrating complex simulations
-with native support for LS-DYNA, OpenRadioss, and OpenFOAM.</p>
+with native support for LS-DYNA, OpenCourant/OpenRadioss, and OpenFOAM.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p><cite>Kunene</cite> enables the automation and coordination of
@@ -53,15 +53,15 @@ multiple domains, such as combined structural and fluid dynamics analyses.</p>
 <p>The solvers a design needs can run at the same time, and a simulation
 iterator can evaluate the whole graph for several design points at once,
 each in its own job directory.</p>
-<p><cite>Kunene</cite> has a native support for solvers like LS-DYNA, OpenRadioss, and OpenFOAM. In addition OpenRadioss using LS-DYNA input is supported as a special case.</p>
+<p><cite>Kunene</cite> has a native support for solvers like LS-DYNA, OpenCourant/OpenRadioss, and OpenFOAM. In addition OpenCourant/OpenRadioss using LS-DYNA input is supported as a special case.</p>
 </section>
 <section id="key-features">
 <h2>Key Features<a class="headerlink" href="#key-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Workflow Management</strong>: Define simulation workflows as directed acyclic graphs (DAGs) where actions are executed based on dependency relationships and completion status of prerequisite tasks</p></li>
-<li><p><strong>Native Solver Support</strong>: Specify input parameter values and the results to extract for a supported solver.  Currently implemented are LS-DYNA and OpenRadioss for structural analysis, and OpenFOAM for computational fluid dynamics</p></li>
+<li><p><strong>Native Solver Support</strong>: Specify input parameter values and the results to extract for a supported solver.  Currently implemented are LS-DYNA and OpenCourant/OpenRadioss for structural analysis, and OpenFOAM for computational fluid dynamics</p></li>
 <li><p><strong>Parallel Execution</strong>: Evaluate several design points of a study concurrently, each job in its own directory with its own progress bar</p></li>
-<li><p><strong>Results Extraction</strong>: Read from the solvers’ result databases in the graph. Supported are: LS-DYNA d3plot, OpenRadioss VTK and time-history CSV, and OpenFOAM fields and histories.</p></li>
+<li><p><strong>Results Extraction</strong>: Read from the solvers’ result databases in the graph. Supported are: LS-DYNA d3plot, OpenCourant/OpenRadioss VTK and time-history CSV, and OpenFOAM fields and histories.</p></li>
 <li><p><strong>Remote Execution</strong>: Submit computational subgraphs to remote computing resources while maintaining local workflow coordination</p></li>
 <li><p><strong>Custom Actions</strong>: Add an operation of your own by subclassing <cite>WorkAction</cite> and writing <cite>solve(val_dict)</cite>; it then behaves like any built-in action.</p></li>
 <li><p><strong>Discoverability</strong>: Query any graph for its inputs and outputs without running it — solver actions read their parameterised input files to report variable names, types, and default values</p></li>
@@ -125,7 +125,7 @@ Windows testing is not yet complete; use WSL.</p>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="exa.html">Examples</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="exa.html#ls-dyna">LS-DYNA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="exa.html#openradioss">OpenRadioss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exa.html#opencourant-openradioss">OpenCourant/OpenRadioss</a></li>
 <li class="toctree-l2"><a class="reference internal" href="exa.html#parameters-with-jinja-markup">Parameters with jinja markup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="exa.html#openfoam">OpenFOAM</a></li>
 </ul>
@@ -151,9 +151,12 @@ Windows testing is not yet complete; use WSL.</p>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.ParameterError"><code class="docutils literal notranslate"><span class="pre">ParameterError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.SerializationError"><code class="docutils literal notranslate"><span class="pre">SerializationError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.SolverError"><code class="docutils literal notranslate"><span class="pre">SolverError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.SolverTerminationError"><code class="docutils literal notranslate"><span class="pre">SolverTerminationError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.SpawnError"><code class="docutils literal notranslate"><span class="pre">SpawnError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.errors.SpecError"><code class="docutils literal notranslate"><span class="pre">SpecError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.actions.MathEvaluation"><code class="docutils literal notranslate"><span class="pre">MathEvaluation</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.actions.WorkAction"><code class="docutils literal notranslate"><span class="pre">WorkAction</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.actions.rename_deprecated_kwarg"><code class="docutils literal notranslate"><span class="pre">rename_deprecated_kwarg()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.actions.render_tree"><code class="docutils literal notranslate"><span class="pre">render_tree()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.actions.validate_action_name"><code class="docutils literal notranslate"><span class="pre">validate_action_name()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.variables.FloatVariable"><code class="docutils literal notranslate"><span class="pre">FloatVariable</span></code></a></li>
@@ -168,6 +171,18 @@ Windows testing is not yet complete; use WSL.</p>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.d3plot_actions.d3plot_File"><code class="docutils literal notranslate"><span class="pre">d3plot_File</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.jinja_actions.JinjaReplace"><code class="docutils literal notranslate"><span class="pre">JinjaReplace</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.jinja_actions.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.openfoam_actions.OpenFOAMAnalysis"><code class="docutils literal notranslate"><span class="pre">OpenFOAMAnalysis</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.openfoam_actions.OpenFOAM_Field"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_Field</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.openfoam_actions.OpenFOAM_History"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_History</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.openfoam_actions.OpenFOAM_Mesh"><code class="docutils literal notranslate"><span class="pre">OpenFOAM_Mesh</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.openfoam_actions.foam_to_vtk_cmd"><code class="docutils literal notranslate"><span class="pre">foam_to_vtk_cmd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.available"><code class="docutils literal notranslate"><span class="pre">available()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.case_marker"><code class="docutils literal notranslate"><span class="pre">case_marker()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.group_cells"><code class="docutils literal notranslate"><span class="pre">group_cells()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.open_case"><code class="docutils literal notranslate"><span class="pre">open_case()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.read_field"><code class="docutils literal notranslate"><span class="pre">read_field()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.read_mesh"><code class="docutils literal notranslate"><span class="pre">read_mesh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.openfoam_vtk.select_time"><code class="docutils literal notranslate"><span class="pre">select_time()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.remote_actions.KuneneService"><code class="docutils literal notranslate"><span class="pre">KuneneService</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.remote_actions.NamedServerAction"><code class="docutils literal notranslate"><span class="pre">NamedServerAction</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.remote_actions.RemoteAction"><code class="docutils literal notranslate"><span class="pre">RemoteAction</span></code></a></li>
@@ -189,6 +204,19 @@ Windows testing is not yet complete; use WSL.</p>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.simulation_iterator.values_match"><code class="docutils literal notranslate"><span class="pre">values_match()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.cleanup.clean_run_dir"><code class="docutils literal notranslate"><span class="pre">clean_run_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.cleanup.marks_removed"><code class="docutils literal notranslate"><span class="pre">marks_removed()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.solver_termination.Termination"><code class="docutils literal notranslate"><span class="pre">Termination</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.solver_termination.TerminationRule"><code class="docutils literal notranslate"><span class="pre">TerminationRule</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.solver_termination.check_termination"><code class="docutils literal notranslate"><span class="pre">check_termination()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.solver_termination.describe_returncode"><code class="docutils literal notranslate"><span class="pre">describe_returncode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.util.solver_termination.failure_message"><code class="docutils literal notranslate"><span class="pre">failure_message()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.action_from_spec"><code class="docutils literal notranslate"><span class="pre">action_from_spec()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.apply_state"><code class="docutils literal notranslate"><span class="pre">apply_state()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.decode_args"><code class="docutils literal notranslate"><span class="pre">decode_args()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.encode_args"><code class="docutils literal notranslate"><span class="pre">encode_args()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.load_workflow"><code class="docutils literal notranslate"><span class="pre">load_workflow()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.register_enum"><code class="docutils literal notranslate"><span class="pre">register_enum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.save_workflow"><code class="docutils literal notranslate"><span class="pre">save_workflow()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#kunene.action_spec.workflow_spec"><code class="docutils literal notranslate"><span class="pre">workflow_spec()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#kunene.args.Cleanup"><code class="docutils literal notranslate"><span class="pre">Cleanup</span></code></a></li>
 </ul>
 </li>
@@ -243,7 +271,7 @@ Windows testing is not yet complete; use WSL.</p>
         <li class="right" >
           <a href="actions_descr.html" title="A graph of actions"
              >next</a> |</li>
-        <li class="nav-item nav-item-0"><a href="#">kunene 1.3.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="#">kunene 1.6.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Kunene</a></li> 
       </ul>
     </div>
