@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 # WHY NOT USE lsreader; still supported? VTK better for OpenCourant
 
 from lasso.dyna import D3plot, ArrayType, FilterType
-
+logging.getLogger( 'lasso' ).setLevel( logging.WARNING )
 
 
 # TODO: remove the deprecated argument names in 2.0.0 (see 'todo').
