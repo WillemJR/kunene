@@ -113,15 +113,8 @@ def select_time( reader, time=-1 ):
     return t
 
 
-def _blocks( reader, patches, fields=True ):
-    """
-    The internal mesh and, when asked, the boundary patches as a dict of grids.
-    fields=False reads the mesh only: VTK then parses no field files, so a time
-    directory it can't parse (e.g. macros in 0/) raises no errors, and the read is faster.
-    """
-    if not fields:
-        reader.disable_all_cell_arrays()
-        reader.disable_all_point_arrays()
+def _blocks( reader, patches ):
+    """ The internal mesh and, when asked, the boundary patches as a dict of grids. """
     if patches:
         reader.enable_all_patch_arrays()
     else:
@@ -197,8 +190,14 @@ def read_mesh( case_dir='.', time=-1, patches=False ):
             own point numbering, and its ``cell_ids`` count its own faces.
     """
     reader = open_case( case_dir )
+    # Mesh only: switch the fields off before selecting the time, since setting the
+    # time already reads every enabled field. VTK then parses no field files, so a
+    # time directory it can't parse (e.g. macros in 0/) raises no errors, and the
+    # read is faster.
+    reader.disable_all_cell_arrays()
+    reader.disable_all_point_arrays()
     t = select_time( reader, time )
-    internal, boundary = _blocks( reader, patches, fields=False )
+    internal, boundary = _blocks( reader, patches )
     mesh = _mesh_dict( internal )
     mesh['time'] = t
     if patches:
