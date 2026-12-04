@@ -113,7 +113,7 @@ def select_time( reader, time=-1 ):
     return t
 
 
-    def _blocks( reader, patches, fields=True ):
+def _blocks( reader, patches, fields=True ):
     """
     The internal mesh and, when asked, the boundary patches as a dict of grids.
     fields=False reads the mesh only: VTK then parses no field files, so a time
