@@ -113,8 +113,15 @@ def select_time( reader, time=-1 ):
     return t
 
 
-def _blocks( reader, patches ):
-    """ The internal mesh and, when asked, the boundary patches as a dict of grids. """
+    def _blocks( reader, patches, fields=True ):
+    """
+    The internal mesh and, when asked, the boundary patches as a dict of grids.
+    fields=False reads the mesh only: VTK then parses no field files, so a time
+    directory it can't parse (e.g. macros in 0/) raises no errors, and the read is faster.
+    """
+    if not fields:
+        reader.disable_all_cell_arrays()
+        reader.disable_all_point_arrays()
     if patches:
         reader.enable_all_patch_arrays()
     else:
@@ -191,7 +198,7 @@ def read_mesh( case_dir='.', time=-1, patches=False ):
     """
     reader = open_case( case_dir )
     t = select_time( reader, time )
-    internal, boundary = _blocks( reader, patches )
+    internal, boundary = _blocks( reader, patches, fields=False )
     mesh = _mesh_dict( internal )
     mesh['time'] = t
     if patches:
@@ -211,6 +218,8 @@ def read_field( case_dir='.', quantity='p', time=-1, location=Location.CELL ):
     reader = open_case( case_dir )
     select_time( reader, time )
     reader.cell_to_point_creation = ( location == Location.NODAL )
+    reader.disable_all_cell_arrays()
+    reader.enable_cell_array( quantity )
     internal, _ = _blocks( reader, patches=False )
     data = internal.point_data if location == Location.NODAL else internal.cell_data
     if quantity not in data.keys():
