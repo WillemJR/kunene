@@ -10,7 +10,7 @@ sys.path.append( str(Path(__file__).parent.parent) )
 
 from kunene.graph_actions import WorkFlow, WorkArea
 from kunene.jinja_actions import JinjaReplace
-from kunene.radioss_using_dyna_inp import RadiossUsingDynaInput
+from kunene.opencourant_actions import OpenCourantUsingDynaInput
 
 def main():
     # Paths
@@ -29,16 +29,16 @@ def main():
         val_format="%10.3g"
     )
 
-    # 2. Use RadiossUsingDynaInput to run the LS-DYNA deck with OpenRadioss.
+    # 2. Use OpenCourantUsingDynaInput to run the LS-DYNA deck with OpenCourant.
     # It takes the substituted file 'edited.k' as input; 'openC_dyna_inp' is the
-    # script that runs an LS-DYNA keyword file through OpenRadioss.
-    run_radioss = RadiossUsingDynaInput("RADIOSS", cmd='openC_dyna_inp', input_path='edited.k',create_d3plot=True)
+    # script that runs an LS-DYNA keyword file through OpenCourant.
+    run_opencourant = OpenCourantUsingDynaInput("OPENCOURANT", cmd='openC_dyna_inp', input_path='edited.k',create_d3plot=True)
 
 
     # 3. Create a workflow and add actions
     wf = WorkFlow( 'JR_WorkFlow' )
     wf.add_action( jinja_act )
-    wf.add_action( run_radioss )
+    wf.add_action( run_opencourant )
     wrk_area = WorkArea( wf )
 
     # Discover variables — WorkArea copies files first so the solver action can read them.

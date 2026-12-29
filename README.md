@@ -2,7 +2,7 @@
 # Kunene
 
 A Python module for orchestrating complex simulations 
-with native support for LS-DYNA, OpenCourant/OpenRadioss, and OpenFOAM.
+with native support for LS-DYNA, OpenCourant/Radioss, and OpenFOAM.
 
 ## Overview
 
@@ -27,13 +27,13 @@ Within a single graph, independent branches can likewise run at the same time,
 each in its own process.
 
 
-`Kunene` has a native support for solvers like LS-DYNA, OpenCourant/OpenRadioss, and OpenFOAM. In addition OpenCourant/OpenRadioss using LS-DYNA input is supported as a special case.
+`Kunene` has a native support for solvers like LS-DYNA, OpenCourant/Radioss, and OpenFOAM. In addition OpenCourant/Radioss using LS-DYNA input is supported as a special case.
 
 ## Key Features
 
 - **Workflow Management**: Define simulation workflows as directed acyclic graphs (DAGs) where actions are executed based on dependency relationships and completion status of prerequisite tasks
-- **Native Solver Support**: Specify input parameter values and the results to extract for a supported solver.  Currently implemented are LS-DYNA and OpenCourant/OpenRadioss for structural analysis, and OpenFOAM for computational fluid dynamics
-- **Results Extraction**: Read from the solvers' result databases in the graph. Supported are: LS-DYNA d3plot, OpenCourant/OpenRadioss VTK and time-history CSV, and OpenFOAM fields and histories.
+- **Native Solver Support**: Specify input parameter values and the results to extract for a supported solver.  Currently implemented are LS-DYNA and OpenCourant/Radioss for structural analysis, and OpenFOAM for computational fluid dynamics
+- **Results Extraction**: Read from the solvers' result databases in the graph. Supported are: LS-DYNA d3plot, OpenCourant/Radioss VTK and time-history CSV, and OpenFOAM fields and histories.
 - **Parallel Execution**: Evaluate several design points of a study concurrently, each job in its own directory with its own progress bar; within one graph, independent branches run at the same time
 - **Remote Execution**: Submit computational subgraphs to remote computing resources while maintaining local workflow coordination
 - **Custom Actions**: Add an operation of your own by subclassing `WorkAction` and writing `solve(val_dict)`; it then behaves like any built-in action.
@@ -80,26 +80,27 @@ and grpc for remote execution.
 ## Usage
 See also the documentation and the examples directory.
 
-Note that OpenFOAM, LS-DYNA and OpenCourant/OpenRadioss workflows follow the same pattern.
+Note that OpenFOAM, LS-DYNA and OpenCourant/Radioss workflows follow the same pattern.
 
-### OpenCourant/OpenRadioss
-An example for OpenCourant/OpenRadioss is given below.
+### OpenCourant
+An example for OpenCourant is given below. Radioss is run in the same way with
+`RadiossAnalysis`.
 An example using LS-DYNA input is given the examples directory.
 
 ```
 starter_deck = Path('models/cube_TYPE7_0000.rad')
 engine_deck  = Path('models/cube_TYPE7_0001.rad')
 
-# 1. Define RadiossAnalysis to run the simulation
-run_rad = RadiossAnalysis( name='rad', 
-                  starter_cmd='openradioss_starter',
+# 1. Define OpenCourantAnalysis to run the simulation
+run_rad = OpenCourantAnalysis( name='rad', 
+                  starter_cmd='courant_starter',
                   starter_input_path=starter_deck,
-                  engine_cmd='openradioss_engine',
+                  engine_cmd='courant_engine',
                   engine_input_path=engine_deck,
                   create_d3plot=True )
 
 # 2. Create a workflow and add the d3plot extraction actions
-wf = WorkFlow( 'Radioss_WorkFlow' )
+wf = WorkFlow( 'OpenCourant_WorkFlow' )
 wf.add_action( run_rad )
 
 d3p = d3plot_File( name='d3plot' )
@@ -202,9 +203,9 @@ itr.describe_workflow()          # both of the above, one after the other
 ```
 
 ```
-SimulationIterator 'Radioss_WorkFlow_Iter'
-└── WorkFlow 'Radioss_WorkFlow'
-    ├── RadiossAnalysis 'rad'
+SimulationIterator 'OpenCourant_WorkFlow_Iter'
+└── WorkFlow 'OpenCourant_WorkFlow'
+    ├── OpenCourantAnalysis 'rad'
     └── d3plot_File 'd3plot'
         └── _d3plot_NodalValue 'n5'
 ```
@@ -212,9 +213,9 @@ SimulationIterator 'Radioss_WorkFlow_Iter'
 Pass `describe=True` to add each action's description:
 
 ```
-SimulationIterator 'Radioss_WorkFlow_Iter'  — Simulation iterator for graph Radioss_WorkFlow
-└── WorkFlow 'Radioss_WorkFlow'  — Workflow Radioss_WorkFlow
-    ├── RadiossAnalysis 'rad'  — OpenCourant/OpenRadioss analysis using input file models/cube_TYPE7_0000.rad
+SimulationIterator 'OpenCourant_WorkFlow_Iter'  — Simulation iterator for graph OpenCourant_WorkFlow
+└── WorkFlow 'OpenCourant_WorkFlow'  — Workflow OpenCourant_WorkFlow
+    ├── OpenCourantAnalysis 'rad'  — OpenCourant analysis using input file models/cube_TYPE7_0000.rad
     └── d3plot_File 'd3plot'  — D3plot file reader for d3plot
         └── _d3plot_NodalValue 'n5'  — D3plot nodal field node_displacement at state 1
 ```
@@ -223,7 +224,7 @@ SimulationIterator 'Radioss_WorkFlow_Iter'  — Simulation iterator for graph Ra
 works before anything has run and without the solvers installed:
 
 ```
-Radioss_WorkFlow/   (results root)
+OpenCourant_WorkFlow/   (results root)
 ├── status.json   (run progress: current job, jobs done; see kunene.progress)
 ├── jobs_index.json   (job -> variable values and group labels; see kunene.simulation_iterator)
 ├── job_0/   (one directory per design evaluation)
@@ -260,7 +261,7 @@ for name, (data_type, description) in itr.outputs().items():
 ```
  - Variable Name: E, Data Type: float, Value: 210000.0, Description: 'From 'cube_TYPE7_0000.rad''
 
- - rad: EvalType.NOT_SPECIFIED — OpenCourant/OpenRadioss analysis using input file models/cube_TYPE7_0000.rad
+ - rad: EvalType.NOT_SPECIFIED — OpenCourant analysis using input file models/cube_TYPE7_0000.rad
  - n5: EvalType.NOT_SPECIFIED — D3plot nodal field node_displacement at state 1
 ```
 
@@ -303,7 +304,7 @@ itself as a bar counting the jobs of the batch, and under it one bar per job
 running right now:
 
 ```
-Radioss_WorkFlow_Iter:  25%|██▌       | 1/4 [00:14<00:43, 14.5s/job]
+OpenCourant_WorkFlow_Iter:  25%|██▌       | 1/4 [00:14<00:43, 14.5s/job]
   job_1  rad 1 of 3: time 12.9 of 40 (97%)        32%|███████▎               |
   job_2  rad 1 of 3: time 11.4 of 40 (86%)        29%|██████▋                |
   job_3  d3plot 2 of 3                            67%|███████████████▍       |
@@ -347,20 +348,20 @@ the workflow. Run them from the project root.
    set from the variables, the job is submitted, and nodal displacements and
    coordinates are read back from the d3plot.
  - `jinja_dyna.py` — an LS-DYNA deck parameterised with Jinja markup
-   (`JinjaReplace`) instead of `*PARAMETER` cards, run through OpenCourant/OpenRadioss with
-   `RadiossUsingDynaInput`.
- - `radioss.py` — an OpenCourant/OpenRadioss workflow: starter and engine decks, job
+   (`JinjaReplace`) instead of `*PARAMETER` cards, run through OpenCourant with
+   `OpenCourantUsingDynaInput`.
+ - `opencourant.py` — an OpenCourant workflow: starter and engine decks, job
    submission, and results extraction from the d3plot it writes.
  - `openfoam_example.py` — an OpenFOAM workflow: mesh creation and solve
    (`blockMesh`, `icoFoam`), then extraction of a pressure field.
  - `discover_graph.py` — inspecting a graph before running it, with
    `parameters()` and `outputs()`. No solver needed.
- - `radioss_progress.py`, `radioss_progress_workarea.py`,
-   `radioss_progress_nested.py` — the same OpenCourant/OpenRadioss run, which solves and
+ - `opencourant_progress.py`, `opencourant_progress_workarea.py`,
+   `opencourant_progress_nested.py` — the same OpenCourant run, which solves and
    then reads its results back from VTK, in three shapes: as the progress bars
    of a parallel study, as one run in a `WorkArea` followed from its
    `status.json` with `StatusWatcher`, and as a study whose jobs each hold a
-   `WorkArea` in a subdirectory. Needs OpenCourant/OpenRadioss.
+   `WorkArea` in a subdirectory. Needs OpenCourant.
  - `parallel_jobs.py` — a design study run with `solve_parallel`: the same six
    design points one at a time and then three at a time, with the timings, the
    job bar, and the `job_N` directories it leaves behind. No solver needed.
@@ -369,7 +370,7 @@ the workflow. Run them from the project root.
    (`openfoam_remote_server.py`, `openfoam_remote_example.py`,
    `Dockerfile.openfoam`). See `remote/README.md`.
 
-The LS-DYNA, OpenCourant/OpenRadioss and OpenFOAM examples follow the same pattern, so an
+The LS-DYNA, OpenCourant and OpenFOAM examples follow the same pattern, so an
 example written for one solver is easy to move to another. The decks they use
 are in `tests` and `models`; the solver itself has to be installed and on the
 path.

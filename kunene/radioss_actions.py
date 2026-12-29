@@ -70,21 +70,24 @@ class RadiossCSVHistory(HistoryEvaluation):
     """
 
 
+    # solver named in messages; a subclass for another solver overrides it
+    _solver_name = 'Radioss'
+
     def __init__( self, name, select=None, root_name=RADIOSS_ROOT_NAME, cmd=None ):
         super().__init__( name )
         self.args = _decode_select( select, cmd, type(self).__name__ )
         self.parent_simu = None
         self.root_name = root_name
-        self.description = f'Radioss CSV history extraction of {self.args.get("quantity", "")}'
+        self.description = f'{self._solver_name} CSV history extraction of {self.args.get("quantity", "")}'
 
 
     def solve( self, val_dict=None ):
 
         fname = self.root_name+'T01.csv'
         if not Path(fname).exists():
-            logger.error(f"Cannot open OpenRadioss CSV file. Did you set \'create_csv=True\' ")
-            raise FileNotFoundError(f'RadiossCSVHistory: CSV file not found: {fname}')
-        logger.info( f'RadiossCSVHistory reading \'{fname}\'' )
+            logger.error(f"Cannot open {self._solver_name} CSV file. Did you set \'create_csv=True\' ")
+            raise FileNotFoundError(f'{type(self).__name__}: CSV file not found: {fname}')
+        logger.info( f'{type(self).__name__} reading \'{fname}\'' )
         df = pandas.read_csv( fname )
 
         time =  df[ 'time' ]
@@ -262,6 +265,9 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
                 :class:`kunene.args.Cleanup`.
     """
 
+    # solver named in messages; a subclass running another solver overrides it
+    _solver_name = 'OpenRadioss'
+
     def __init__( self, name,
                   starter_cmd='openradioss_starter',
                   starter_input_path=kunene.args.RADIOSS_DFLT_FNAME,
@@ -292,7 +298,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
         self.to_csv_cmd = to_csv_cmd
 
         self.evaluations = []
-        self.description = f'OpenRadioss analysis using input file {starter_input_path}'
+        self.description = f'{self._solver_name} analysis using input file {starter_input_path}'
 
 
     def  _clean_dir( self, base_file ):
@@ -302,7 +308,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
 
 
     def _create_vtk_file( self ):
-        logger.info( 'Converting openRadioss to vtk files' )
+        logger.info( f'Converting {self._solver_name} to vtk files' )
 
         out_file = open( 'vtk_conversion.stdout' , 'w' )
         err_file = open( 'vtk_conversion.stderr' , 'w')
@@ -322,7 +328,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
 
 
     def _create_csv_file( self ):
-        logger.info( 'Converting openRadioss to csv files' )
+        logger.info( f'Converting {self._solver_name} to csv files' )
 
         out_file = open( 'csv_conversion.stdout' , 'w' )
         err_file = open( 'csv_conversion.stderr' , 'w')
@@ -494,7 +500,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
             err_file.close()
 
         if flag.returncode != 0:
-            logger.error( f"OpenRadioss run in {os.getcwd()} failed: {self._describe_returncode(flag.returncode,self.starter_cmd)}" )
+            logger.error( f"{self._solver_name} run in {os.getcwd()} failed: {self._describe_returncode(flag.returncode,self.starter_cmd)}" )
             logger.error(f"  command: {self.starter_cmd}")
 
 
@@ -504,7 +510,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
                 if 'ERROR TERMINATION' in line:
                     have_error_termination = True
         if have_error_termination is True:
-            raise SolverError( f'OpenRadios starter run failed in \"{Path.cwd()}\"' )
+            raise SolverError( f'{self._solver_name} starter run failed in \"{Path.cwd()}\"' )
 
 
 
@@ -530,7 +536,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
             err_file.close()
 
         if flag.returncode != 0:
-            logger.error( f"OpenRadioss run in {os.getcwd()} failed: {self._describe_returncode(flag.returncode,self.engine_cmd)}" )
+            logger.error( f"{self._solver_name} run in {os.getcwd()} failed: {self._describe_returncode(flag.returncode,self.engine_cmd)}" )
             logger.error(f"  command: {self.engine_cmd}")
 
 
@@ -541,7 +547,7 @@ class RadiossAnalysis(WorkAction,RadiossAnalysisBase):
                 if 'ERROR TERMINATION' in line:
                     have_error_termination = True
         if have_error_termination is True:
-            raise SolverError( f'OpenRadios engine run failed in \"{Path.cwd()}\"' )
+            raise SolverError( f'{self._solver_name} engine run failed in \"{Path.cwd()}\"' )
 
 
 

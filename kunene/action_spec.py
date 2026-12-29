@@ -127,6 +127,7 @@ _BUILTIN_ACTION_MODULES = (
     'kunene.dyna_actions',
     'kunene.radioss_actions',
     'kunene.radioss_using_dyna_inp',
+    'kunene.opencourant_actions',
     'kunene.openfoam_actions',
     'kunene.d3plot_actions',
     'kunene.vtk_actions',

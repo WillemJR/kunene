@@ -123,7 +123,7 @@ class RadiossUsingDynaInput(RadiossAnalysis):
         #        if 'ERROR TERMINATION' in line:
         #            have_error_termination = True
         if have_error_termination is True:
-            raise SolverError( f'OpenRadios run failed in \"{Path.cwd()}\"' )
+            raise SolverError( f'{self._solver_name} run failed in \"{Path.cwd()}\"' )
 
 
     def parameters( self ):

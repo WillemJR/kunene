@@ -8,7 +8,7 @@ one result dict per point, in the order they were given.
 
 The 'solver' here is a stand-in that sleeps, so the example runs anywhere,
 with no solver installed. In a real study it would be a DynaAnalysis,
-RadiossAnalysis or OpenFOAMAnalysis, and the design points would be
+OpenCourantAnalysis or OpenFOAMAnalysis, and the design points would be
 thicknesses, material parameters, or whatever is being varied.
 
 Run it in a terminal to see the tqdm job bar (pip install kunene[progress]);

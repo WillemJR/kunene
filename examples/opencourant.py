@@ -8,7 +8,7 @@ from pathlib import Path
 # Add project root to path to ensure kunene is found
 sys.path.append( str(Path(__file__).parent.parent) )
 
-from kunene.radioss_actions import RadiossAnalysis 
+from kunene.opencourant_actions import OpenCourantAnalysis 
 from kunene.d3plot_actions import d3plot_File
 from kunene.graph_actions import WorkFlow, WorkArea
 
@@ -21,16 +21,16 @@ def main():
         print(f"Error: {starter_deck} or {engine_deck}not found. Run from project root.")
         return
 
-    # 1. Define RadiossAnalysis to run the simulation
-    run_rad = RadiossAnalysis( name='rad', 
-                  starter_cmd='openradioss_starter',
+    # 1. Define OpenCourantAnalysis to run the simulation
+    run_rad = OpenCourantAnalysis( name='rad', 
+                  starter_cmd='courant_starter',
                   starter_input_path=starter_deck,
-                  engine_cmd='openradioss_engine',
+                  engine_cmd='courant_engine',
                   engine_input_path=engine_deck,
                   create_d3plot=True )
 
     # 2. Create a workflow and add actions
-    wf = WorkFlow( 'Radioss_WorkFlow' )
+    wf = WorkFlow( 'OpenCourant_WorkFlow' )
     wf.add_action( run_rad )
 
     d3p = d3plot_File( name='d3plot' )
