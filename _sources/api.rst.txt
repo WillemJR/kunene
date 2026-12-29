@@ -20,6 +20,9 @@ API Reference
 .. automodule:: kunene.d3plot_actions
    :members:
 
+.. automodule:: kunene.opencourant_actions
+   :members:
+
 .. automodule:: kunene.jinja_actions
    :members:
 

@@ -986,6 +986,51 @@ where the ‘A’:3.4 was added with ‘A’ the name of the action.</p>
 
 </dd></dl>
 
+<p id="module-kunene.opencourant_actions">Execution of OpenCourant, the successor of OpenRadioss.</p>
+<p>The classes here share the code of their Radioss counterparts in
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.radioss_actions</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.radioss_using_dyna_inp</span></code>; override
+their methods here where OpenCourant comes to differ. The run-file names
+(<code class="docutils literal notranslate"><span class="pre">rad_run_file*</span></code>) are the same, so the other CSV readers in
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.radioss_actions</span></code> and the readers in <code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.vtk_actions</span></code> work
+on the results of either.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.opencourant_actions.OpenCourantAnalysis">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.opencourant_actions.</span></span><span class="sig-name descname"><span class="pre">OpenCourantAnalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starter_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'courant_starter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starter_input_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'radioss_kunene_file.k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'courant_engine'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine_input_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_d3plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_vtk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_vtk_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'anim_to_vtk_linux64_gf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_csv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_csv_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'th_to_csv_linux64_gf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.opencourant_actions.OpenCourantAnalysis" title="Link to this definition">¶</a></dt>
+<dd><p>Runs an OpenCourant simulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – A name for this action.</p></li>
+<li><p><strong>starter_cmd</strong> (<em>str</em><em> or </em><em>list</em>) – path to OpenCourant executable or command. Command may include arguments ‘courant_starter -np 1 -nt 4’
+or [‘courant_starter’, ‘-np’, ‘1’, ‘-nt’, ‘4’]. See <code class="xref py py-mod docutils literal notranslate"><span class="pre">kunene.util.command</span></code>.</p></li>
+<li><p><strong>starter_input_path</strong> (<em>str</em>) – OpenCourant keyword file. Possibly parameterized.</p></li>
+<li><p><strong>engine_cmd</strong> (<em>str</em><em> or </em><em>list</em>) – as starter_cmd, for the engine.</p></li>
+<li><p><strong>engine_input_path</strong> (<em>str</em>) – OpenCourant input file.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The other arguments are those of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">kunene.radioss_actions.RadiossAnalysis</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.opencourant_actions.OpenCourantCSVHistory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.opencourant_actions.</span></span><span class="sig-name descname"><span class="pre">OpenCourantCSVHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">select</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'rad_run_file'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.opencourant_actions.OpenCourantCSVHistory" title="Link to this definition">¶</a></dt>
+<dd><p>Extraction of OpenCourant history from the time-history CSV.</p>
+<p>The arguments and the returned value are those of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">kunene.radioss_actions.RadiossCSVHistory</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kunene.opencourant_actions.OpenCourantUsingDynaInput">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.opencourant_actions.</span></span><span class="sig-name descname"><span class="pre">OpenCourantUsingDynaInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_d3plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_vtk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_vtk_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'anim_to_vtk_linux64_gf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">create_csv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_csv_cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'th_to_csv_linux64_gf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.opencourant_actions.OpenCourantUsingDynaInput" title="Link to this definition">¶</a></dt>
+<dd><p>Runs an LS-DYNA deck using OpenCourant.
+A command/script running the LS-DYNA deck using OpenCourant must be provided.
+The script should be usable as, for example, ‘openC_dyna_inp zug_test3_RS.k 1’</p>
+<p>The arguments are those of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">kunene.radioss_using_dyna_inp.RadiossUsingDynaInput</span></code>.</p>
+</dd></dl>
+
 <dl class="py class" id="module-kunene.jinja_actions">
 <dt class="sig sig-object py" id="kunene.jinja_actions.JinjaReplace">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kunene.jinja_actions.</span></span><span class="sig-name descname"><span class="pre">JinjaReplace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'radioss_kunene_file.k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%10.3g'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kunene.jinja_actions.JinjaReplace" title="Link to this definition">¶</a></dt>
@@ -2992,6 +3037,9 @@ being cleaned.</p>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.graph_actions.WorkFlow"><code class="docutils literal notranslate"><span class="pre">WorkFlow</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.dyna_actions.DynaAnalysis"><code class="docutils literal notranslate"><span class="pre">DynaAnalysis</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.d3plot_actions.d3plot_File"><code class="docutils literal notranslate"><span class="pre">d3plot_File</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.opencourant_actions.OpenCourantAnalysis"><code class="docutils literal notranslate"><span class="pre">OpenCourantAnalysis</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.opencourant_actions.OpenCourantCSVHistory"><code class="docutils literal notranslate"><span class="pre">OpenCourantCSVHistory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#kunene.opencourant_actions.OpenCourantUsingDynaInput"><code class="docutils literal notranslate"><span class="pre">OpenCourantUsingDynaInput</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.jinja_actions.JinjaReplace"><code class="docutils literal notranslate"><span class="pre">JinjaReplace</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.jinja_actions.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#kunene.openfoam_actions.OpenFOAMAnalysis"><code class="docutils literal notranslate"><span class="pre">OpenFOAMAnalysis</span></code></a></li>

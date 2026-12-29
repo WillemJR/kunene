@@ -128,23 +128,23 @@ actions in parallel.</p>
 </pre></div>
 </div>
 <p>To use a DirectedGraph.  The example below runs the same spring deck
-through two solvers and compares the answers — an OpenCourant/OpenRadioss branch and
+through two solvers and compares the answers — an OpenCourant branch and
 an LS-DYNA branch that execute independently, and a merge action that
 waits for both:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">kunene.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MathEvaluation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.d3plot_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">d3plot_File</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.dyna_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DynaAnalysis</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.graph_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectedGraph</span><span class="p">,</span> <span class="n">WorkFlow</span><span class="p">,</span> <span class="n">WorkArea</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.radioss_using_dyna_inp</span><span class="w"> </span><span class="kn">import</span> <span class="n">RadiossUsingDynaInput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.opencourant_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenCourantUsingDynaInput</span>
 
 <span class="n">dg</span> <span class="o">=</span> <span class="n">DirectedGraph</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;MDO&#39;</span><span class="p">,</span> <span class="n">asynch</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>
 
-<span class="c1"># OpenCourant/OpenRadioss branch: the LS-DYNA deck run by OpenCourant/OpenRadioss</span>
-<span class="n">rad_wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;RadiossBranch&#39;</span> <span class="p">)</span>
-<span class="n">rad_wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">RadiossUsingDynaInput</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
-                                          <span class="n">cmd</span><span class="o">=</span><span class="s1">&#39;rad_dyna_inp&#39;</span><span class="p">,</span>
-                                          <span class="n">input_path</span><span class="o">=</span><span class="s1">&#39;spring.k&#39;</span><span class="p">,</span>
-                                          <span class="n">create_d3plot</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span> <span class="p">)</span>
+<span class="c1"># OpenCourant branch: the LS-DYNA deck run by OpenCourant</span>
+<span class="n">rad_wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;OpenCourantBranch&#39;</span> <span class="p">)</span>
+<span class="n">rad_wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">OpenCourantUsingDynaInput</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
+                                              <span class="n">cmd</span><span class="o">=</span><span class="s1">&#39;openC_dyna_inp&#39;</span><span class="p">,</span>
+                                              <span class="n">input_path</span><span class="o">=</span><span class="s1">&#39;spring.k&#39;</span><span class="p">,</span>
+                                              <span class="n">create_d3plot</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span> <span class="p">)</span>
 <span class="n">rad_d3p</span> <span class="o">=</span> <span class="n">d3plot_File</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;d3p&#39;</span> <span class="p">)</span>
 <span class="n">rad_d3p</span><span class="o">.</span><span class="n">NodalValue</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad_n5&#39;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nid</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s1">&#39;node_displacement&#39;</span> <span class="p">)</span>
 <span class="n">rad_wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">rad_d3p</span> <span class="p">)</span>
@@ -181,7 +181,7 @@ nested dictionary under its own name, and so does the <code class="docutils lite
 inside it — which is what keeps two branches with similar action names
 apart.  Each level also carries the values that were passed into it:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s1">&#39;K&#39;</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span>
-  <span class="s1">&#39;RadiossBranch_WorkArea&#39;</span><span class="p">:</span> <span class="p">{</span>
+  <span class="s1">&#39;OpenCourantBranch_WorkArea&#39;</span><span class="p">:</span> <span class="p">{</span>
       <span class="s1">&#39;K&#39;</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span>
       <span class="s1">&#39;rad&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>                     <span class="c1"># the solver reported normal termination</span>
       <span class="s1">&#39;d3p&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;K&#39;</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span> <span class="s1">&#39;rad&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>

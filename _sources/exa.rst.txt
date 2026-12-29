@@ -45,19 +45,20 @@ The study is parameterized using the \*PARAMETER keyword.
     print(f"Displacement at node 5: {results['d3p']['disp_n5']}")
 
 
-OpenCourant/OpenRadioss 
+OpenCourant
 ----------------------------------
 
 The example does an analysis, substitute parameter values, and extracts results. 
 
 The study is parameterized using the /PARAMETER cards in
-the OpenCourant/OpenRadioss input deck.
+the OpenCourant input deck.  OpenRadioss, which OpenCourant replaces, is run in
+the same way with ``RadiossAnalysis`` from ``kunene.radioss_actions``.
 
 .. code-block:: python
 
         from pathlib import Path
 
-        from kunene.radioss_actions import RadiossAnalysis
+        from kunene.opencourant_actions import OpenCourantAnalysis
         from kunene.d3plot_actions import d3plot_File
         from kunene.graph_actions import WorkFlow, WorkArea
 
@@ -65,16 +66,16 @@ the OpenCourant/OpenRadioss input deck.
         starter_deck = Path('models/cube_TYPE7_0000.rad')
         engine_deck  = Path('models/cube_TYPE7_0001.rad')
 
-        # 1. Define RadiossAnalysis to run the simulation
-        run_rad = RadiossAnalysis( name='rad',
-                          starter_cmd='openradioss_starter',
+        # 1. Define OpenCourantAnalysis to run the simulation
+        run_rad = OpenCourantAnalysis( name='rad',
+                          starter_cmd='courant_starter',
                           starter_input_path=starter_deck,
-                          engine_cmd='openradioss_engine',
+                          engine_cmd='courant_engine',
                           engine_input_path=engine_deck,
                           create_d3plot=True )
 
         # 2. Create a workflow and add actions
-        wf = WorkFlow( 'Radioss_WorkFlow' )
+        wf = WorkFlow( 'OpenCourant_WorkFlow' )
         wf.add_action( run_rad )
 
         d3p = d3plot_File( name='d3plot' )
@@ -110,13 +111,13 @@ workflow.  This works for any solver — the use of jinja is never required:
     from pathlib import Path
 
     from kunene.jinja_actions import JinjaReplace
-    from kunene.radioss_actions import RadiossAnalysis
+    from kunene.opencourant_actions import OpenCourantAnalysis
     from kunene.graph_actions import WorkFlow, WorkArea
 
     template    = Path('models/cube_TYPE7_tmpl.rad')   # holds '{{E}}'
     engine_deck = Path('models/cube_TYPE7_0001.rad')
 
-    wf = WorkFlow('Radioss_Jinja')
+    wf = WorkFlow('OpenCourant_Jinja')
 
     # substitutes {{E}} and writes the starter deck
     wf.add_action( JinjaReplace( name='prepare_deck',
@@ -124,9 +125,9 @@ workflow.  This works for any solver — the use of jinja is never required:
                                  output_file_path='cube_TYPE7_0000.rad' ) )
 
     # ... which is what the solver reads
-    wf.add_action( RadiossAnalysis( name='rad',
-                                    starter_input_path='cube_TYPE7_0000.rad',
-                                    engine_input_path=engine_deck ) )
+    wf.add_action( OpenCourantAnalysis( name='rad',
+                                        starter_input_path='cube_TYPE7_0000.rad',
+                                        engine_input_path=engine_deck ) )
 
     wa = WorkArea( wf, copy_paths=[template, engine_deck] )
     ret = wa.solve( {'E': 210000.0} )
@@ -136,13 +137,13 @@ about types or defaults, so they come back as ``UnknownVariable`` with a
 value of ``None`` — unlike the parameter cards of a deck, which carry both.
 
 ``examples/jinja_dyna.py`` chains the same two actions for an LS-DYNA
-keyword deck, with ``RadiossUsingDynaInput`` as the solver action so the
-substituted deck is run by OpenCourant/OpenRadioss:
+keyword deck, with ``OpenCourantUsingDynaInput`` as the solver action so the
+substituted deck is run by OpenCourant:
 
 .. code-block:: python
 
     from kunene.jinja_actions import JinjaReplace
-    from kunene.radioss_using_dyna_inp import RadiossUsingDynaInput
+    from kunene.opencourant_actions import OpenCourantUsingDynaInput
     from kunene.graph_actions import WorkFlow, WorkArea
 
     wf = WorkFlow('JR_WorkFlow')
@@ -153,9 +154,9 @@ substituted deck is run by OpenCourant/OpenRadioss:
                                  output_file_path='edited.k',
                                  val_format="%10.3g" ) )
 
-    wf.add_action( RadiossUsingDynaInput( name='RADIOSS',
-                                          cmd='rad_dyna_inp',
-                                          input_path='edited.k' ) )
+    wf.add_action( OpenCourantUsingDynaInput( name='OPENCOURANT',
+                                              cmd='openC_dyna_inp',
+                                              input_path='edited.k' ) )
 
     wa = WorkArea( wf )
     ret = wa.solve( {'E': 210.0, 'SIG_Y': 310.0} )

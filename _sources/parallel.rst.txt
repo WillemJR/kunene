@@ -49,11 +49,11 @@ runs when all of them have finished.
 
     dg = DirectedGraph('TwoSolvers', asynch=True)
 
-    # The two solvers, each running in a directory of its own. radioss_flow
+    # The two solvers, each running in a directory of its own. opencourant_flow
     # and dyna_flow are WorkFlows: the solver action followed by the
     # action that reads its results.
-    rr = dg.add_action(WorkArea(radioss_flow, copy_paths=['spring.rad']))
-    rs = dg.add_action(WorkArea(dyna_flow,    copy_paths=['spring.k']))
+    rr = dg.add_action(WorkArea(opencourant_flow, copy_paths=['spring.rad']))
+    rs = dg.add_action(WorkArea(dyna_flow,        copy_paths=['spring.k']))
 
     # Combines their results, so it runs when both solvers have finished.
     dg.add_action(MathEvaluation('solver_diff', 'rad_n5 - dyna_n5'),
@@ -73,7 +73,7 @@ only computes (a ``MathEvaluation``) needs none.
 
 **The flag is not inherited.**  ``asynch`` governs the immediate children
 of the graph it is given to.  A graph nested inside an ``asynch`` graph —
-the ``radioss_flow`` inside its work area, say — runs its own actions one
+the ``opencourant_flow`` inside its work area, say — runs its own actions one
 after the other, which is what you want there: the reader of the results
 has to wait for the solver anyway.  And a ``SimulationIterator`` around an
 ``asynch`` graph still evaluates its designs one at a time unless it is

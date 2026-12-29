@@ -103,7 +103,7 @@ To use a WorkFlow to evaluate actions sequentially:
     print( 'Displacement of node 5', ret['d3p']['n5'] )
 
 To use a DirectedGraph.  The example below runs the same spring deck
-through two solvers and compares the answers — an OpenCourant/OpenRadioss branch and
+through two solvers and compares the answers — an OpenCourant branch and
 an LS-DYNA branch that execute independently, and a merge action that
 waits for both:
 
@@ -113,16 +113,16 @@ waits for both:
     from kunene.d3plot_actions import d3plot_File
     from kunene.dyna_actions import DynaAnalysis
     from kunene.graph_actions import DirectedGraph, WorkFlow, WorkArea
-    from kunene.radioss_using_dyna_inp import RadiossUsingDynaInput
+    from kunene.opencourant_actions import OpenCourantUsingDynaInput
 
     dg = DirectedGraph( name='MDO', asynch=True )
 
-    # OpenCourant/OpenRadioss branch: the LS-DYNA deck run by OpenCourant/OpenRadioss
-    rad_wf = WorkFlow( name='RadiossBranch' )
-    rad_wf.add_action( RadiossUsingDynaInput( name='rad',
-                                              cmd='rad_dyna_inp',
-                                              input_path='spring.k',
-                                              create_d3plot=True ) )
+    # OpenCourant branch: the LS-DYNA deck run by OpenCourant
+    rad_wf = WorkFlow( name='OpenCourantBranch' )
+    rad_wf.add_action( OpenCourantUsingDynaInput( name='rad',
+                                                  cmd='openC_dyna_inp',
+                                                  input_path='spring.k',
+                                                  create_d3plot=True ) )
     rad_d3p = d3plot_File( name='d3p' )
     rad_d3p.NodalValue( name='rad_n5', state=1, nid=5, quantity='node_displacement' )
     rad_wf.add_action( rad_d3p )
@@ -161,7 +161,7 @@ inside it — which is what keeps two branches with similar action names
 apart.  Each level also carries the values that were passed into it::
 
     { 'K': 100.0,
-      'RadiossBranch_WorkArea': {
+      'OpenCourantBranch_WorkArea': {
           'K': 100.0,
           'rad': True,                     # the solver reported normal termination
           'd3p': { 'K': 100.0, 'rad': True,

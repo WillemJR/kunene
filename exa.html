@@ -84,14 +84,15 @@
 </pre></div>
 </div>
 </section>
-<section id="opencourant-openradioss">
-<h2>OpenCourant/OpenRadioss<a class="headerlink" href="#opencourant-openradioss" title="Link to this heading">¶</a></h2>
+<section id="opencourant">
+<h2>OpenCourant<a class="headerlink" href="#opencourant" title="Link to this heading">¶</a></h2>
 <p>The example does an analysis, substitute parameter values, and extracts results.</p>
 <p>The study is parameterized using the /PARAMETER cards in
-the OpenCourant/OpenRadioss input deck.</p>
+the OpenCourant input deck.  OpenRadioss, which OpenCourant replaces, is run in
+the same way with <code class="docutils literal notranslate"><span class="pre">RadiossAnalysis</span></code> from <code class="docutils literal notranslate"><span class="pre">kunene.radioss_actions</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.radioss_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">RadiossAnalysis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.opencourant_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenCourantAnalysis</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.d3plot_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">d3plot_File</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.graph_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkFlow</span><span class="p">,</span> <span class="n">WorkArea</span>
 
@@ -99,16 +100,16 @@ the OpenCourant/OpenRadioss input deck.</p>
 <span class="n">starter_deck</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;models/cube_TYPE7_0000.rad&#39;</span><span class="p">)</span>
 <span class="n">engine_deck</span>  <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;models/cube_TYPE7_0001.rad&#39;</span><span class="p">)</span>
 
-<span class="c1"># 1. Define RadiossAnalysis to run the simulation</span>
-<span class="n">run_rad</span> <span class="o">=</span> <span class="n">RadiossAnalysis</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
-                  <span class="n">starter_cmd</span><span class="o">=</span><span class="s1">&#39;openradioss_starter&#39;</span><span class="p">,</span>
+<span class="c1"># 1. Define OpenCourantAnalysis to run the simulation</span>
+<span class="n">run_rad</span> <span class="o">=</span> <span class="n">OpenCourantAnalysis</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
+                  <span class="n">starter_cmd</span><span class="o">=</span><span class="s1">&#39;courant_starter&#39;</span><span class="p">,</span>
                   <span class="n">starter_input_path</span><span class="o">=</span><span class="n">starter_deck</span><span class="p">,</span>
-                  <span class="n">engine_cmd</span><span class="o">=</span><span class="s1">&#39;openradioss_engine&#39;</span><span class="p">,</span>
+                  <span class="n">engine_cmd</span><span class="o">=</span><span class="s1">&#39;courant_engine&#39;</span><span class="p">,</span>
                   <span class="n">engine_input_path</span><span class="o">=</span><span class="n">engine_deck</span><span class="p">,</span>
                   <span class="n">create_d3plot</span><span class="o">=</span><span class="kc">True</span> <span class="p">)</span>
 
 <span class="c1"># 2. Create a workflow and add actions</span>
-<span class="n">wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span> <span class="s1">&#39;Radioss_WorkFlow&#39;</span> <span class="p">)</span>
+<span class="n">wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span> <span class="s1">&#39;OpenCourant_WorkFlow&#39;</span> <span class="p">)</span>
 <span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">run_rad</span> <span class="p">)</span>
 
 <span class="n">d3p</span> <span class="o">=</span> <span class="n">d3plot_File</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;d3plot&#39;</span> <span class="p">)</span>
@@ -141,13 +142,13 @@ workflow.  This works for any solver — the use of jinja is never required:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.jinja_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">JinjaReplace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.radioss_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">RadiossAnalysis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.opencourant_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenCourantAnalysis</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.graph_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkFlow</span><span class="p">,</span> <span class="n">WorkArea</span>
 
 <span class="n">template</span>    <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;models/cube_TYPE7_tmpl.rad&#39;</span><span class="p">)</span>   <span class="c1"># holds &#39;{{E}}&#39;</span>
 <span class="n">engine_deck</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;models/cube_TYPE7_0001.rad&#39;</span><span class="p">)</span>
 
-<span class="n">wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span><span class="s1">&#39;Radioss_Jinja&#39;</span><span class="p">)</span>
+<span class="n">wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span><span class="s1">&#39;OpenCourant_Jinja&#39;</span><span class="p">)</span>
 
 <span class="c1"># substitutes {{E}} and writes the starter deck</span>
 <span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">JinjaReplace</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;prepare_deck&#39;</span><span class="p">,</span>
@@ -155,9 +156,9 @@ workflow.  This works for any solver — the use of jinja is never required:</p>
                              <span class="n">output_file_path</span><span class="o">=</span><span class="s1">&#39;cube_TYPE7_0000.rad&#39;</span> <span class="p">)</span> <span class="p">)</span>
 
 <span class="c1"># ... which is what the solver reads</span>
-<span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">RadiossAnalysis</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
-                                <span class="n">starter_input_path</span><span class="o">=</span><span class="s1">&#39;cube_TYPE7_0000.rad&#39;</span><span class="p">,</span>
-                                <span class="n">engine_input_path</span><span class="o">=</span><span class="n">engine_deck</span> <span class="p">)</span> <span class="p">)</span>
+<span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">OpenCourantAnalysis</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;rad&#39;</span><span class="p">,</span>
+                                    <span class="n">starter_input_path</span><span class="o">=</span><span class="s1">&#39;cube_TYPE7_0000.rad&#39;</span><span class="p">,</span>
+                                    <span class="n">engine_input_path</span><span class="o">=</span><span class="n">engine_deck</span> <span class="p">)</span> <span class="p">)</span>
 
 <span class="n">wa</span> <span class="o">=</span> <span class="n">WorkArea</span><span class="p">(</span> <span class="n">wf</span><span class="p">,</span> <span class="n">copy_paths</span><span class="o">=</span><span class="p">[</span><span class="n">template</span><span class="p">,</span> <span class="n">engine_deck</span><span class="p">]</span> <span class="p">)</span>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">wa</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span> <span class="p">{</span><span class="s1">&#39;E&#39;</span><span class="p">:</span> <span class="mf">210000.0</span><span class="p">}</span> <span class="p">)</span>
@@ -167,10 +168,10 @@ workflow.  This works for any solver — the use of jinja is never required:</p>
 about types or defaults, so they come back as <code class="docutils literal notranslate"><span class="pre">UnknownVariable</span></code> with a
 value of <code class="docutils literal notranslate"><span class="pre">None</span></code> — unlike the parameter cards of a deck, which carry both.</p>
 <p><code class="docutils literal notranslate"><span class="pre">examples/jinja_dyna.py</span></code> chains the same two actions for an LS-DYNA
-keyword deck, with <code class="docutils literal notranslate"><span class="pre">RadiossUsingDynaInput</span></code> as the solver action so the
-substituted deck is run by OpenCourant/OpenRadioss:</p>
+keyword deck, with <code class="docutils literal notranslate"><span class="pre">OpenCourantUsingDynaInput</span></code> as the solver action so the
+substituted deck is run by OpenCourant:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">kunene.jinja_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">JinjaReplace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.radioss_using_dyna_inp</span><span class="w"> </span><span class="kn">import</span> <span class="n">RadiossUsingDynaInput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kunene.opencourant_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenCourantUsingDynaInput</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">kunene.graph_actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkFlow</span><span class="p">,</span> <span class="n">WorkArea</span>
 
 <span class="n">wf</span> <span class="o">=</span> <span class="n">WorkFlow</span><span class="p">(</span><span class="s1">&#39;JR_WorkFlow&#39;</span><span class="p">)</span>
@@ -181,9 +182,9 @@ substituted deck is run by OpenCourant/OpenRadioss:</p>
                              <span class="n">output_file_path</span><span class="o">=</span><span class="s1">&#39;edited.k&#39;</span><span class="p">,</span>
                              <span class="n">val_format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%10.3g</span><span class="s2">&quot;</span> <span class="p">)</span> <span class="p">)</span>
 
-<span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">RadiossUsingDynaInput</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;RADIOSS&#39;</span><span class="p">,</span>
-                                      <span class="n">cmd</span><span class="o">=</span><span class="s1">&#39;rad_dyna_inp&#39;</span><span class="p">,</span>
-                                      <span class="n">input_path</span><span class="o">=</span><span class="s1">&#39;edited.k&#39;</span> <span class="p">)</span> <span class="p">)</span>
+<span class="n">wf</span><span class="o">.</span><span class="n">add_action</span><span class="p">(</span> <span class="n">OpenCourantUsingDynaInput</span><span class="p">(</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;OPENCOURANT&#39;</span><span class="p">,</span>
+                                          <span class="n">cmd</span><span class="o">=</span><span class="s1">&#39;openC_dyna_inp&#39;</span><span class="p">,</span>
+                                          <span class="n">input_path</span><span class="o">=</span><span class="s1">&#39;edited.k&#39;</span> <span class="p">)</span> <span class="p">)</span>
 
 <span class="n">wa</span> <span class="o">=</span> <span class="n">WorkArea</span><span class="p">(</span> <span class="n">wf</span> <span class="p">)</span>
 <span class="n">ret</span> <span class="o">=</span> <span class="n">wa</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span> <span class="p">{</span><span class="s1">&#39;E&#39;</span><span class="p">:</span> <span class="mf">210.0</span><span class="p">,</span> <span class="s1">&#39;SIG_Y&#39;</span><span class="p">:</span> <span class="mf">310.0</span><span class="p">}</span> <span class="p">)</span>
@@ -289,7 +290,7 @@ Without it, the built-in ASCII parser is used.</p>
 <li class="toctree-l1"><a class="reference internal" href="discover.html">Discovering graph usage</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#ls-dyna">LS-DYNA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#opencourant-openradioss">OpenCourant/OpenRadioss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opencourant">OpenCourant</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#parameters-with-jinja-markup">Parameters with jinja markup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#openfoam">OpenFOAM</a></li>
 </ul>
